@@ -1,0 +1,3145 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة التدريب التفاعلي للاختبارات النهائية | ريض 807 - ريض 817</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- KaTeX لعرض الصيغ الرياضية والكسور والجذور بدقة فائقة -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+    <!-- خطوط عربية واضحة -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Cairo', 'Tajawal', sans-serif;
+            background-color: #f4f7fb;
+            color: #1e293b;
+        }
+
+        /* ضبط اتجاه المعادلات الرياضية داخل النص العربي */
+        .katex {
+            direction: ltr;
+            unicode-bidi: isolate;
+            font-size: 1.08em;
+        }
+        .katex-display {
+            direction: ltr;
+            margin: 0.5em 0;
+        }
+
+        /* خلفيات سبورة الشخبطة */
+        .bg-grid-paper {
+            background-color: #ffffff;
+            background-image: 
+                linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+                linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        .bg-lined-paper {
+            background-color: #ffffff;
+            background-image: linear-gradient(to bottom, transparent 27px, #cbd5e1 28px);
+            background-size: 100% 28px;
+        }
+
+        .bg-plain-paper {
+            background-color: #ffffff;
+        }
+
+        #scratchpadCanvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.3s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        ::-webkit-scrollbar {
+            width: 7px;
+            height: 7px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #94a3b8;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- الشريط العلوي -->
+    <header class="bg-gradient-to-l from-indigo-950 via-blue-900 to-indigo-900 text-white shadow-lg sticky top-0 z-30">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                <div class="bg-white/15 p-2.5 rounded-xl backdrop-blur-sm border border-white/20">
+                    <svg class="w-7 h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
+                    </svg>
+                </div>
+                <div>
+                    <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">بوابة التدريب التفاعلي للاختبارات النهائية</h1>
+                    <p class="text-xs sm:text-sm text-blue-200 font-medium">مقرر: الرياضيات 3 (ريض 807 / ريض 817) — التعليم الفني والمهني والتلمذة المهنية</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button id="homeBtn" onclick="goHome()" class="hidden bg-white/15 hover:bg-white/25 text-white text-sm font-bold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 border border-white/20">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    <span>نماذج السنوات الأربع</span>
+                </button>
+                <div class="bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs sm:text-sm font-bold px-3 py-1.5 rounded-xl">
+                    مملكة البحرين • وزارة التربية والتعليم
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+        <!-- ========================================================= -->
+        <!-- الشاشة الأولى: اختيار نموذج السنة السابقة -->
+        <!-- ========================================================= -->
+        <section id="homeScreen" class="fade-in">
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6 sm:p-8 mb-8 relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-44 h-44 bg-indigo-50 rounded-full -translate-x-16 -translate-y-16 pointer-events-none"></div>
+                <div class="relative z-10 max-w-4xl">
+                    <span class="inline-block bg-indigo-100 text-indigo-800 text-xs font-extrabold px-3 py-1 rounded-full mb-3">
+                        الاختبارات النهائية الرسمية السابقة بالنص والترتيب المعتمد (60 درجة لكل نموذج)
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-800 mb-3">
+                        اختر نموذج الامتحان السابق للتدريب التفاعلي
+                    </h2>
+                    <p class="text-slate-600 text-base sm:text-lg leading-relaxed mb-5">
+                        يحتوي كل نموذج على <strong class="text-indigo-700">جميع الأسئلة الرسمية بنفس الترتيب والدرجات</strong>، مع <strong class="text-emerald-700">سبورة مسودة للشخبطة</strong> تدعم القلم واللمس والفأرة، وخيارات للتحقق من ناتجك النهائي، ثم إظهار <strong class="text-amber-700">نموذج الإجابة الوزاري وتوزيع الدرجات</strong>.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-sm">
+                        <div class="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center font-extrabold">1</span>
+                            <span class="font-bold text-slate-700">اختر امتحان السنة السابقة</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center font-extrabold">2</span>
+                            <span class="font-bold text-slate-700">اشخبط وحل المسألة خطوة بخطوة</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-slate-50 p-3 rounded-xl border border-slate-200">
+                            <span class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center font-extrabold">3</span>
+                            <span class="font-bold text-slate-700">تحقق وقارن بنموذج الإجابة</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-xl font-extrabold text-slate-800 flex items-center gap-2">
+                    <span class="w-2.5 h-7 bg-indigo-600 rounded-full inline-block"></span>
+                    نماذج الامتحانات النهائية المتاحة
+                </h3>
+            </div>
+
+            <div id="examCardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- يتم توليد البطاقات ديناميكياً -->
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الشاشة الثانية: واجهة التدريب سؤالاً بسؤال -->
+        <!-- ========================================================= -->
+        <section id="examScreen" class="hidden fade-in">
+            
+            <!-- شريط معلومات الامتحان والتنقل السريع -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 mb-5">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="examBadge" class="bg-indigo-100 text-indigo-800 text-xs font-extrabold px-2.5 py-1 rounded-lg">ريض 807/817</span>
+                            <h2 id="examTitleDisplay" class="text-base sm:text-xl font-extrabold text-slate-800">امتحان نهاية الفصل الدراسي الأول</h2>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <div class="text-xs sm:text-sm font-bold text-slate-700 bg-slate-100 px-3 py-1.5 rounded-xl">
+                            الفقرة <span id="currentQNum" class="text-indigo-700 font-extrabold text-base">1</span> من <span id="totalQNum">20</span>
+                        </div>
+                        <div class="text-xs sm:text-sm font-extrabold text-amber-900 bg-amber-100 border border-amber-300 px-3 py-1.5 rounded-xl">
+                            الدرجة: <span id="questionMarks">2</span>
+                        </div>
+                        <button onclick="showSummaryScreen()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-4 py-1.5 rounded-xl transition shadow-sm">
+                            إنهاء وعرض النتيجة
+                        </button>
+                    </div>
+                </div>
+
+                <!-- شريط التقدم -->
+                <div class="w-full bg-slate-200 rounded-full h-2.5 overflow-hidden mb-3">
+                    <div id="progressBar" class="bg-gradient-to-l from-indigo-600 to-blue-500 h-2.5 rounded-full transition-all duration-300" style="width: 5%"></div>
+                </div>
+
+                <!-- أزرار التنقل السريع بين جميع الأسئلة -->
+                <div class="flex items-center gap-1.5 overflow-x-auto pb-1.5" id="questionNavigator"></div>
+            </div>
+
+            <!-- منطقة العمل الرئيسية: السؤال يميناً + سبورة الشخبطة يساراً -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                
+                <!-- العمود الأيمن: السؤال والخيارات والحل النموذجي -->
+                <div class="lg:col-span-7 space-y-5">
+                    
+                    <!-- بطاقة السؤال -->
+                    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5 sm:p-6">
+                        <!-- ترويسة السؤال الرسمي -->
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-3 mb-4 flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span id="mainQuestionHeader" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-lg bg-indigo-900 text-white">
+                                    السؤال الأول (18 درجة)
+                                </span>
+                                <span id="subQuestionLabel" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-lg bg-blue-100 text-blue-900">
+                                    فقرة (1)
+                                </span>
+                            </div>
+                            <span id="questionTypeBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-slate-200 text-slate-700">
+                                اختيار من متعدد
+                            </span>
+                        </div>
+
+                        <!-- نص السؤال -->
+                        <div id="questionText" class="text-base sm:text-lg font-bold text-slate-800 leading-loose mb-4"></div>
+
+                        <!-- جدول معطى في السؤال (إن وجد) -->
+                        <div id="questionTableContainer" class="hidden my-4 overflow-x-auto"></div>
+
+                        <!-- رسم بياني أو هندسي توضيحي (إن وجد) -->
+                        <div id="questionDiagramContainer" class="hidden my-4 p-4 bg-slate-50 rounded-xl border border-slate-200 flex justify-center items-center overflow-x-auto"></div>
+
+                        <!-- القسم الخاص بأسئلة الاختيار من متعدد -->
+                        <div id="mcqSection" class="space-y-3 mt-5">
+                            <p class="text-sm font-bold text-slate-500">اختر رمز الإجابة الصحيحة:</p>
+                            <div id="mcqOptionsList" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+                            <div class="pt-3 flex flex-wrap items-center gap-3">
+                                <button id="checkMcqBtn" onclick="checkMcqAnswer()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                    <span>تحقق من إجابتي</span>
+                                </button>
+                                <span id="mcqFeedbackText" class="text-sm font-bold"></span>
+                            </div>
+                        </div>
+
+                        <!-- القسم الخاص بالأسئلة المقالية / أكمل / الرسم -->
+                        <div id="essaySection" class="hidden space-y-4 mt-5">
+                            <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5 text-sm text-amber-950 flex items-start gap-2.5">
+                                <svg class="w-5 h-5 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                                <div>
+                                    <strong>خطوات التدريب:</strong> حل المسألة أولاً في <strong>مساحة الشخبطة</strong> المجاورة، ثم اختبر ناتجك من الخيارات أدناه، وبعدها اضغط على <strong>«أظهر الحل النموذجي وتوزيع الدرجات»</strong>.
+                                </div>
+                            </div>
+
+                            <div id="essaySelfCheckOptionsWrapper" class="space-y-2.5">
+                                <p class="text-sm font-extrabold text-slate-700">اختبر نفسك (اختر الناتج النهائي الذي توصلت إليه):</p>
+                                <div id="essayOptionsList" class="grid grid-cols-1 gap-2.5"></div>
+                            </div>
+
+                            <div class="pt-2 flex flex-wrap items-center gap-3">
+                                <button id="checkEssayOptionBtn" onclick="checkEssayQuickOption()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
+                                    تحقق من الناتج
+                                </button>
+                                <button id="revealSolutionBtn" onclick="revealModelSolution()" class="bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                                    <span>أظهر الحل النموذجي وتوزيع الدرجات</span>
+                                </button>
+                            </div>
+                            <div id="essayQuickFeedback" class="text-sm font-bold"></div>
+                        </div>
+                    </div>
+
+                    <!-- بطاقة نموذج الإجابة وتوزيع الدرجات -->
+                    <div id="modelSolutionBox" class="hidden bg-emerald-50/95 border-2 border-emerald-400 rounded-2xl p-5 sm:p-6 shadow-sm fade-in">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3 pb-2.5 border-b border-emerald-200">
+                            <h3 class="text-lg font-extrabold text-emerald-950 flex items-center gap-2">
+                                <svg class="w-6 h-6 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                نموذج الإجابة الرسمي وتوزيع الدرجات
+                            </h3>
+                            <span class="text-xs font-extrabold bg-emerald-200 text-emerald-950 px-3 py-1 rounded-lg">وزارة التربية والتعليم</span>
+                        </div>
+
+                        <div id="modelSolutionSteps" class="space-y-2.5 text-slate-800 text-base leading-relaxed"></div>
+
+                        <!-- رسم بياني في الحل النموذجي (إن وجد) -->
+                        <div id="solutionDiagramContainer" class="hidden mt-4 p-4 bg-white rounded-xl border border-emerald-200 flex justify-center items-center overflow-x-auto"></div>
+
+                        <!-- التقييم الذاتي للطالب -->
+                        <div id="selfAssessmentBar" class="hidden mt-5 pt-4 border-t border-emerald-200">
+                            <p class="text-sm font-extrabold text-emerald-950 mb-2.5">قيّم حلك بناءً على خطوات النموذج أعلاه لحساب درجتك من 60:</p>
+                            <div class="flex flex-wrap gap-2.5">
+                                <button onclick="setSelfAssessment('correct')" id="selfBtnCorrect" class="px-4 py-2 rounded-xl text-sm font-bold border-2 border-emerald-600 bg-white text-emerald-700 hover:bg-emerald-600 hover:text-white transition">
+                                    ✓ إجابة صحيحة كاملة
+                                </button>
+                                <button onclick="setSelfAssessment('partial')" id="selfBtnPartial" class="px-4 py-2 rounded-xl text-sm font-bold border-2 border-amber-500 bg-white text-amber-700 hover:bg-amber-500 hover:text-white transition">
+                                    ~ صحيحة جزئياً (نصف الدرجة)
+                                </button>
+                                <button onclick="setSelfAssessment('wrong')" id="selfBtnWrong" class="px-4 py-2 rounded-xl text-sm font-bold border-2 border-rose-500 bg-white text-rose-700 hover:bg-rose-500 hover:text-white transition">
+                                    ✗ خاطئة
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- أزرار التنقل بين السؤال السابق والتالي -->
+                    <div class="flex items-center justify-between gap-4 pt-2">
+                        <button id="prevQuestionBtn" onclick="navigateQuestion(-1)" class="bg-white hover:bg-slate-100 text-slate-700 border border-slate-300 font-bold px-5 py-3 rounded-xl shadow-sm transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                            <span>السؤال السابق</span>
+                        </button>
+
+                        <button id="nextQuestionBtn" onclick="navigateQuestion(1)" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-md transition flex items-center gap-2">
+                            <span id="nextBtnLabel">السؤال التالي</span>
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- العمود الأيسر: سبورة الشخبطة -->
+                <div class="lg:col-span-5 bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden flex flex-col sticky top-20">
+                    <div class="bg-slate-800 text-white p-3 flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex items-center gap-2">
+                            <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+                            <span class="font-bold text-sm">مساحة الشخبطة والمسودة</span>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="setPenColor('#0f172a', this)" title="قلم أسود" class="pen-color-btn w-6 h-6 rounded-full bg-slate-900 border-2 border-amber-400 ring-2 ring-white/40"></button>
+                            <button onclick="setPenColor('#1d4ed8', this)" title="قلم أزرق" class="pen-color-btn w-6 h-6 rounded-full bg-blue-600 border-2 border-white/60"></button>
+                            <button onclick="setPenColor('#dc2626', this)" title="قلم أحمر" class="pen-color-btn w-6 h-6 rounded-full bg-red-600 border-2 border-white/60"></button>
+                            <button onclick="setPenColor('#059669', this)" title="قلم أخضر" class="pen-color-btn w-6 h-6 rounded-full bg-emerald-600 border-2 border-white/60"></button>
+                            
+                            <span class="w-px h-5 bg-slate-600 mx-1"></span>
+
+                            <button id="eraserBtn" onclick="toggleEraser()" title="ممحاة" class="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
+                            </button>
+
+                            <button onclick="undoCanvas()" title="تراجع" class="p-1.5 rounded-lg bg-slate-700 hover:bg-slate-600 text-slate-200 transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6"></path></svg>
+                            </button>
+
+                            <button onclick="clearCanvas()" title="مسح الكل" class="px-2.5 py-1 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition">
+                                مسح
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-100 px-3 py-2 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-slate-600">الخط:</span>
+                            <button onclick="setPenSize(2, this)" class="size-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-bold">رفيع</button>
+                            <button onclick="setPenSize(4, this)" class="size-btn px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-300 font-bold">متوسط</button>
+                            <button onclick="setPenSize(7, this)" class="size-btn px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-300 font-bold">عريض</button>
+                        </div>
+
+                        <div class="flex items-center gap-1.5">
+                            <span class="font-bold text-slate-600">الخلفية:</span>
+                            <button onclick="setPaperType('grid', this)" class="paper-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-bold">مربعات</button>
+                            <button onclick="setPaperType('lined', this)" class="paper-btn px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-300 font-bold">مسطرة</button>
+                            <button onclick="setPaperType('plain', this)" class="paper-btn px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-300 font-bold">بيضاء</button>
+                        </div>
+                    </div>
+
+                    <div id="canvasWrapper" class="relative w-full h-[390px] sm:h-[440px] bg-grid-paper">
+                        <canvas id="scratchpadCanvas" class="w-full h-full block"></canvas>
+                        <div id="canvasPlaceholder" class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-slate-400 select-none">
+                            <svg class="w-10 h-10 mb-1 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"></path></svg>
+                            <span class="text-sm font-semibold">اكتب خطوات حلك هنا بالقلم أو الإصبع</span>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- الشاشة الثالثة: تقرير النتيجة النهائية من 60 -->
+        <!-- ========================================================= -->
+        <section id="summaryScreen" class="hidden fade-in max-w-4xl mx-auto">
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 overflow-hidden">
+                <div class="bg-gradient-to-l from-indigo-900 to-blue-800 text-white p-6 sm:p-8 text-center">
+                    <span class="inline-block bg-white/20 text-white text-xs font-bold px-3 py-1 rounded-full mb-2">
+                        تقرير النتيجة النهائية (من 60 درجة)
+                    </span>
+                    <h2 id="summaryExamTitle" class="text-2xl sm:text-3xl font-extrabold mb-2">نتيجة التدريب على النموذج</h2>
+                    <p class="text-blue-100 text-sm sm:text-base">ملخص أدائك في جميع أسئلة وفقرات الامتحان الرسمي</p>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-indigo-700 mb-1">الدرجة النهائية</div>
+                            <div id="summaryScore" class="text-2xl sm:text-3xl font-extrabold text-indigo-900">0 / 60</div>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-emerald-700 mb-1">فقرات صحيحة</div>
+                            <div id="summaryCorrectCount" class="text-2xl sm:text-3xl font-extrabold text-emerald-700">0</div>
+                        </div>
+                        <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-amber-700 mb-1">تحتاج مراجعة</div>
+                            <div id="summaryReviewCount" class="text-2xl sm:text-3xl font-extrabold text-amber-700">0</div>
+                        </div>
+                        <div class="bg-slate-100 border border-slate-200 rounded-2xl p-4 text-center">
+                            <div class="text-xs font-bold text-slate-600 mb-1">النسبة المئوية</div>
+                            <div id="summaryPercentage" class="text-2xl sm:text-3xl font-extrabold text-slate-800">0%</div>
+                        </div>
+                    </div>
+
+                    <h3 class="text-lg font-extrabold text-slate-800 mb-3">تفصيل الدرجات حسب ترتيب أسئلة الامتحان:</h3>
+                    <div id="summaryQuestionsList" class="space-y-2.5 mb-8 max-h-96 overflow-y-auto pr-1"></div>
+
+                    <div class="flex flex-wrap items-center justify-center gap-3 pt-4 border-t border-slate-200">
+                        <button id="retryWrongBtn" onclick="retryWrongQuestions()" class="bg-amber-500 hover:bg-amber-600 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition">
+                            إعادة التدريب على الفقرات غير الصحيحة
+                        </button>
+                        <button onclick="resetCurrentExam()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3 rounded-xl shadow-sm transition">
+                            إعادة الاختبار بالكامل
+                        </button>
+                        <button onclick="goHome()" class="bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold px-6 py-3 rounded-xl transition">
+                            اختيار سنة أخرى
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-4 mt-10 text-center text-xs sm:text-sm text-slate-500">
+        منصة التدريب التفاعلي للاختبارات النهائية — مقرر الرياضيات 3 (ريض 807 / ريض 817) — مملكة البحرين
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- قاعدة البيانات الحرفية الكاملة للنماذج الأربعة والمنطق التفاعلي -->
+    <!-- ===================================================================== -->
+    <script>
+        /**
+         * رسومات SVG دقيقة للتمثيلات البيانية والهندسية في الامتحانات الرسمية
+         */
+        const SVG_ASSETS = {
+            // 4 رسومات السؤال الأول فقرة 6 (امتحان 2022-2023): دالة الاضمحلال الأسي
+            expDecayOptions2022: `
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full">
+                    <div class="bg-white p-2 rounded-lg border border-slate-300 text-center">
+                        <div class="font-extrabold text-xs mb-1 text-indigo-800">(a)</div>
+                        <svg viewBox="0 0 110 110" class="w-full h-24 mx-auto">
+                            <defs><pattern id="g1" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M 15 0 L 0 0 0 15" fill="none" stroke="#e2e8f0" stroke-width="1"/></pattern></defs>
+                            <rect width="110" height="110" fill="url(#g1)"/>
+                            <line x1="10" y1="85" x2="100" y2="85" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="45" y1="10" x2="45" y2="100" stroke="#1e293b" stroke-width="1.5"/>
+                            <path d="M 15,82 Q 45,78 58,55 T 78,15" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <text x="95" y="96" font-size="10" font-weight="bold">x</text>
+                            <text x="50" y="16" font-size="10" font-weight="bold">y</text>
+                        </svg>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg border border-slate-300 text-center">
+                        <div class="font-extrabold text-xs mb-1 text-indigo-800">(b)</div>
+                        <svg viewBox="0 0 110 110" class="w-full h-24 mx-auto">
+                            <rect width="110" height="110" fill="url(#g1)"/>
+                            <line x1="10" y1="85" x2="100" y2="85" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="55" y1="10" x2="55" y2="100" stroke="#1e293b" stroke-width="1.5"/>
+                            <path d="M 32,15 Q 42,60 55,70 T 95,82" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <text x="95" y="96" font-size="10" font-weight="bold">x</text>
+                            <text x="60" y="16" font-size="10" font-weight="bold">y</text>
+                        </svg>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg border border-slate-300 text-center">
+                        <div class="font-extrabold text-xs mb-1 text-indigo-800">(c)</div>
+                        <svg viewBox="0 0 110 110" class="w-full h-24 mx-auto">
+                            <rect width="110" height="110" fill="url(#g1)"/>
+                            <line x1="10" y1="85" x2="100" y2="85" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="45" y1="10" x2="45" y2="100" stroke="#1e293b" stroke-width="1.5"/>
+                            <path d="M 15,82 Q 45,75 65,55 T 88,15" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <text x="95" y="96" font-size="10" font-weight="bold">x</text>
+                            <text x="50" y="16" font-size="10" font-weight="bold">y</text>
+                        </svg>
+                    </div>
+                    <div class="bg-white p-2 rounded-lg border border-slate-300 text-center">
+                        <div class="font-extrabold text-xs mb-1 text-indigo-800">(d)</div>
+                        <svg viewBox="0 0 110 110" class="w-full h-24 mx-auto">
+                            <rect width="110" height="110" fill="url(#g1)"/>
+                            <line x1="10" y1="25" x2="100" y2="25" stroke="#1e293b" stroke-width="1.5"/>
+                            <line x1="55" y1="10" x2="55" y2="100" stroke="#1e293b" stroke-width="1.5"/>
+                            <path d="M 15,28 Q 48,32 62,55 T 82,95" fill="none" stroke="#0f172a" stroke-width="2"/>
+                            <text x="95" y="20" font-size="10" font-weight="bold">x</text>
+                            <text x="60" y="18" font-size="10" font-weight="bold">y</text>
+                        </svg>
+                    </div>
+                </div>
+            `,
+
+            // مستطيل السؤال الثاني فقرة 2 (امتحان 2022-2023)
+            rect2022: `
+                <svg width="270" height="145" viewBox="0 0 270 145">
+                    <rect x="45" y="38" width="170" height="80" fill="#eef2ff" stroke="#1e293b" stroke-width="2.5"/>
+                    <text x="130" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#0f172a" direction="ltr">(3√5 + 2) cm</text>
+                    <text x="223" y="83" text-anchor="start" font-size="13" font-weight="bold" fill="#0f172a" direction="ltr">(4 - √5) cm</text>
+                </svg>
+            `,
+
+            // المستوى الإحداثي الفارغ للسؤال الرابع 2022-2023
+            emptyGrid2022: `
+                <svg width="270" height="270" viewBox="0 0 270 270">
+                    <defs><pattern id="grid2022" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="#cbd5e1" stroke-width="1"/></pattern></defs>
+                    <rect x="15" y="10" width="220" height="242" fill="url(#grid2022)" stroke="#64748b" stroke-width="1.5"/>
+                    <!-- محور y عند x=0 (العمود 4 من اليسار: 15 + 3*22 = 81) -->
+                    <line x1="81" y1="10" x2="81" y2="252" stroke="#0f172a" stroke-width="2.2"/>
+                    <!-- محور x عند y=0 (الصف 8 من الأعلى: 10 + 8*22 = 186) -->
+                    <line x1="15" y1="186" x2="235" y2="186" stroke="#0f172a" stroke-width="2.2"/>
+                    <text x="66" y="200" font-size="10" font-weight="bold">-1</text>
+                    <text x="44" y="200" font-size="10" font-weight="bold">-2</text>
+                    <text x="22" y="200" font-size="10" font-weight="bold">-3</text>
+                    <text x="100" y="200" font-size="10" font-weight="bold">1</text>
+                    <text x="122" y="200" font-size="10" font-weight="bold">2</text>
+                    <text x="144" y="200" font-size="10" font-weight="bold">3</text>
+                    <text x="166" y="200" font-size="10" font-weight="bold">4</text>
+                    <text x="188" y="200" font-size="10" font-weight="bold">5</text>
+                    <text x="210" y="200" font-size="10" font-weight="bold">6</text>
+                    <text x="68" y="168" font-size="10" font-weight="bold">1</text>
+                    <text x="68" y="146" font-size="10" font-weight="bold">2</text>
+                    <text x="68" y="124" font-size="10" font-weight="bold">3</text>
+                    <text x="68" y="102" font-size="10" font-weight="bold">4</text>
+                    <text x="68" y="80" font-size="10" font-weight="bold">5</text>
+                    <text x="68" y="58" font-size="10" font-weight="bold">6</text>
+                    <text x="64" y="212" font-size="10" font-weight="bold">-1</text>
+                    <text x="64" y="234" font-size="10" font-weight="bold">-2</text>
+                </svg>
+            `,
+
+            // التمثيل البياني المحلول للسؤال الرابع 2022-2023: d(x) = sqrt(x+3) - 2
+            solvedGrid2022: `
+                <svg width="270" height="270" viewBox="0 0 270 270">
+                    <rect x="15" y="10" width="220" height="242" fill="url(#grid2022)" stroke="#64748b" stroke-width="1.5"/>
+                    <line x1="81" y1="10" x2="81" y2="252" stroke="#0f172a" stroke-width="2.2"/>
+                    <line x1="15" y1="186" x2="235" y2="186" stroke="#0f172a" stroke-width="2.2"/>
+                    <!-- المنحنى: (-3,-2)->(15,230), (-2,-1)->(37,208), (1,0)->(103,186), (6,1)->(213,164) -->
+                    <path d="M 15,230 Q 25,216 37,208 T 103,186 T 228,161" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+                    <circle cx="15" cy="230" r="4.5" fill="#1d4ed8"/>
+                    <circle cx="37" cy="208" r="4.5" fill="#1d4ed8"/>
+                    <circle cx="103" cy="186" r="4.5" fill="#1d4ed8"/>
+                    <circle cx="213" cy="164" r="4.5" fill="#1d4ed8"/>
+                    <text x="20" y="242" font-size="10" font-weight="bold" fill="#1d4ed8">(-3,-2)</text>
+                    <text x="95" y="177" font-size="10" font-weight="bold" fill="#1d4ed8">(1,0)</text>
+                    <text x="195" y="155" font-size="10" font-weight="bold" fill="#1d4ed8">(6,1)</text>
+                </svg>
+            `,
+
+            // المستوى الإحداثي الفارغ للسؤال الرابع 2023-2024
+            emptyGrid2023: `
+                <svg width="290" height="240" viewBox="0 0 290 240">
+                    <defs><pattern id="grid2023" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M 20 0 L 0 0 0 20" fill="none" stroke="#cbd5e1" stroke-width="1"/></pattern></defs>
+                    <rect x="15" y="10" width="260" height="200" fill="url(#grid2023)" stroke="#64748b" stroke-width="1.5"/>
+                    <!-- محور y عند x=0: 15 + 4*20 = 95 -->
+                    <line x1="95" y1="10" x2="95" y2="210" stroke="#0f172a" stroke-width="2.2"/>
+                    <!-- محور x عند y=0: 10 + 6*20 = 130 -->
+                    <line x1="15" y1="130" x2="275" y2="130" stroke="#0f172a" stroke-width="2.2"/>
+                    <text x="72" y="143" font-size="9" font-weight="bold">-1</text>
+                    <text x="52" y="143" font-size="9" font-weight="bold">-2</text>
+                    <text x="32" y="143" font-size="9" font-weight="bold">-3</text>
+                    <text x="112" y="143" font-size="9" font-weight="bold">1</text>
+                    <text x="132" y="143" font-size="9" font-weight="bold">2</text>
+                    <text x="152" y="143" font-size="9" font-weight="bold">3</text>
+                    <text x="172" y="143" font-size="9" font-weight="bold">4</text>
+                    <text x="192" y="143" font-size="9" font-weight="bold">5</text>
+                    <text x="212" y="143" font-size="9" font-weight="bold">6</text>
+                    <text x="232" y="143" font-size="9" font-weight="bold">7</text>
+                    <text x="252" y="143" font-size="9" font-weight="bold">8</text>
+                    <text x="82" y="114" font-size="9" font-weight="bold">1</text>
+                    <text x="82" y="94" font-size="9" font-weight="bold">2</text>
+                    <text x="82" y="74" font-size="9" font-weight="bold">3</text>
+                    <text x="82" y="54" font-size="9" font-weight="bold">4</text>
+                    <text x="82" y="34" font-size="9" font-weight="bold">5</text>
+                    <text x="78" y="154" font-size="9" font-weight="bold">-1</text>
+                    <text x="78" y="174" font-size="9" font-weight="bold">-2</text>
+                    <text x="78" y="194" font-size="9" font-weight="bold">-3</text>
+                </svg>
+            `,
+
+            // التمثيل البياني المحلول للسؤال الرابع 2023-2024: h(x) = -sqrt(x+2) + 1
+            solvedGrid2023: `
+                <svg width="290" height="240" viewBox="0 0 290 240">
+                    <rect x="15" y="10" width="260" height="200" fill="url(#grid2023)" stroke="#64748b" stroke-width="1.5"/>
+                    <line x1="95" y1="10" x2="95" y2="210" stroke="#0f172a" stroke-width="2.2"/>
+                    <line x1="15" y1="130" x2="275" y2="130" stroke="#0f172a" stroke-width="2.2"/>
+                    <!-- النقاط: (-2,1)->(55,110), (-1,0)->(75,130), (2,-1)->(135,150), (7,-2)->(235,170) -->
+                    <path d="M 55,110 Q 64,122 75,130 T 135,150 T 260,174" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+                    <circle cx="55" cy="110" r="4.5" fill="#1d4ed8"/>
+                    <circle cx="75" cy="130" r="4.5" fill="#1d4ed8"/>
+                    <circle cx="135" cy="150" r="4.5" fill="#1d4ed8"/>
+                    <circle cx="235" cy="170" r="4.5" fill="#1d4ed8"/>
+                    <text x="40" y="102" font-size="10" font-weight="bold" fill="#1d4ed8">(-2,1)</text>
+                    <text x="125" y="164" font-size="10" font-weight="bold" fill="#1d4ed8">(2,-1)</text>
+                    <text x="222" y="185" font-size="10" font-weight="bold" fill="#1d4ed8">(7,-2)</text>
+                </svg>
+            `,
+
+            // المستوى الإحداثي الفارغ للسؤال الثالث 2025-2026
+            emptyGrid2025: `
+                <svg width="250" height="250" viewBox="0 0 250 250">
+                    <defs><pattern id="grid2025" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M 22 0 L 0 0 0 22" fill="none" stroke="#cbd5e1" stroke-width="1"/></pattern></defs>
+                    <rect x="15" y="10" width="220" height="220" fill="url(#grid2025)" stroke="#64748b" stroke-width="1.5"/>
+                    <!-- محور y عند x=0: 15 + 4*22 = 103 -->
+                    <line x1="103" y1="10" x2="103" y2="230" stroke="#0f172a" stroke-width="2.2"/>
+                    <!-- محور x عند y=0: 10 + 9*22 = 208 -->
+                    <line x1="15" y1="208" x2="235" y2="208" stroke="#0f172a" stroke-width="2.2"/>
+                    <text x="82" y="221" font-size="10" font-weight="bold">-1</text>
+                    <text x="60" y="221" font-size="10" font-weight="bold">-2</text>
+                    <text x="38" y="221" font-size="10" font-weight="bold">-3</text>
+                    <text x="122" y="221" font-size="10" font-weight="bold">1</text>
+                    <text x="144" y="221" font-size="10" font-weight="bold">2</text>
+                    <text x="166" y="221" font-size="10" font-weight="bold">3</text>
+                    <text x="188" y="221" font-size="10" font-weight="bold">4</text>
+                    <text x="210" y="221" font-size="10" font-weight="bold">5</text>
+                    <text x="90" y="190" font-size="10" font-weight="bold">1</text>
+                    <text x="90" y="168" font-size="10" font-weight="bold">2</text>
+                    <text x="90" y="146" font-size="10" font-weight="bold">3</text>
+                    <text x="90" y="124" font-size="10" font-weight="bold">4</text>
+                    <text x="90" y="102" font-size="10" font-weight="bold">5</text>
+                    <text x="90" y="80" font-size="10" font-weight="bold">6</text>
+                    <text x="90" y="58" font-size="10" font-weight="bold">7</text>
+                    <text x="90" y="36" font-size="10" font-weight="bold">8</text>
+                </svg>
+            `,
+
+            // التمثيل البياني المحلول للسؤال الثالث 2025-2026: f(x) = sqrt(x) + 2
+            solvedGrid2025: `
+                <svg width="250" height="250" viewBox="0 0 250 250">
+                    <rect x="15" y="10" width="220" height="220" fill="url(#grid2025)" stroke="#64748b" stroke-width="1.5"/>
+                    <line x1="103" y1="10" x2="103" y2="230" stroke="#0f172a" stroke-width="2.2"/>
+                    <line x1="15" y1="208" x2="235" y2="208" stroke="#0f172a" stroke-width="2.2"/>
+                    <!-- النقاط: (0,2)->(103,164), (1,3)->(125,142), (4,4)->(191,120) -->
+                    <path d="M 103,164 Q 112,150 125,142 T 191,120 L 225,112" fill="none" stroke="#dc2626" stroke-width="2.8"/>
+                    <circle cx="103" cy="164" r="5" fill="#0f172a"/>
+                    <circle cx="125" cy="142" r="5" fill="#0f172a"/>
+                    <circle cx="191" cy="120" r="5" fill="#0f172a"/>
+                    <text x="68" y="167" font-size="10" font-weight="bold" fill="#1d4ed8">(0,2)</text>
+                    <text x="122" y="133" font-size="10" font-weight="bold" fill="#1d4ed8">(1,3)</text>
+                    <text x="184" y="110" font-size="10" font-weight="bold" fill="#1d4ed8">(4,4)</text>
+                </svg>
+            `,
+
+            // مربع السؤال الرابع فقرة 2 (امتحان 2025-2026)
+            square2025: `
+                <svg width="210" height="175" viewBox="0 0 210 175">
+                    <text x="105" y="25" text-anchor="middle" font-size="15" font-weight="bold" fill="#0f172a" direction="ltr">(8 + √3) ft</text>
+                    <rect x="45" y="38" width="120" height="120" fill="#ecfdf5" stroke="#0f172a" stroke-width="3"/>
+                </svg>
+            `
+        };
+
+        /**
+         * قاعدة بيانات الامتحانات الرسمية الأربعة حرفياً وبنفس الترتيب الرسمي
+         */
+        const EXAMS_DATA = [
+            // =========================================================================
+            // النموذج 1: امتحان نهاية الفصل الدراسي الأول 2022 / 2023 م (60 درجة)
+            // =========================================================================
+            {
+                id: "2022-2023",
+                yearTitle: "امتحان نهاية الفصل الدراسي الأول 2022 / 2023 م",
+                courseCode: "ريض 807 / 817",
+                track: "المسار: التلمذة المهنية — الزمن: ساعة ونصف — 60 درجة",
+                colorTheme: "indigo",
+                description: "الامتحان الرسمي الكامل (4 أسئلة رئيسية): السؤال الأول (9 فقرات × 2 درجة = 18 درجة)، السؤال الثاني (13 درجة)، السؤال الثالث (21 درجة)، والسؤال الرابع (8 درجات).",
+                questions: [
+                    // --- السؤال الأول (18 درجة - درجتان لكل فقرة) ---
+                    {
+                        id: "1-1",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (1)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "إذا كانت $f(x)=\\{(2,3),(-1,-5),(4,7)\\}$ ، $g(x)=\\{(4,-1),(-1,2),(9,4),(-5,0)\\}$ ، فإن $[f \\circ g](-1)$ تساوي:",
+                        options: [
+                            { key: "a", text: "$-5$" },
+                            { key: "b", text: "$0$" },
+                            { key: "c", text: "$7$" },
+                            { key: "d", text: "$3$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "نوجد أولاً $g(-1)$ من أزواج $g(x)$: نجد الزوج $(-1, 2)$ أي أن $g(-1) = 2$.",
+                            "نعوض في $f$: $[f \\circ g](-1) = f(g(-1)) = f(2) = 3$.",
+                            "الإجابة الصحيحة هي <strong>(d) 3</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-2",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (2)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "معكوس الدالة $d(x) = x - 5$ هو:",
+                        options: [
+                            { key: "a", text: "$d^{-1}(x) = x - 5$" },
+                            { key: "b", text: "$d^{-1}(x) = \\frac{x}{5}$" },
+                            { key: "c", text: "$d^{-1}(x) = 5x$" },
+                            { key: "d", text: "$d^{-1}(x) = x + 5$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "نكتب $y = x - 5$ ثم نبدل بين $x$ و $y$: $x = y - 5$.",
+                            "نحل بالنسبة لـ $y$: $y = x + 5 \\Rightarrow d^{-1}(x) = x + 5$.",
+                            "الإجابة الصحيحة هي <strong>(d)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-3",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (3)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "مدى الدالة $h(x) = \\sqrt{x+3} + 9$ هو:",
+                        options: [
+                            { key: "a", text: "$\\{y \\mid y > 9\\}$" },
+                            { key: "b", text: "$\\{y \\mid y \\ge 9\\}$" },
+                            { key: "c", text: "$\\{y \\mid y > 3\\}$" },
+                            { key: "d", text: "$\\{y \\mid y \\ge 3\\}$" }
+                        ],
+                        correctOption: "b",
+                        solutionSteps: [
+                            "للدالة الجذرية $h(x) = \\sqrt{x - h} + k$ يكون المدى $\\{y \\mid y \\ge k\\}$.",
+                            "بما أن $k = 9$، فإن المدى هو $\\{y \\mid y \\ge 9\\}$ — الإجابة الصحيحة <strong>(b)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-4",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (4)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "أبسط صورة للتعبير $\\sqrt[5]{32a^{15}}$ هي:",
+                        options: [
+                            { key: "a", text: "$2a^5$" },
+                            { key: "b", text: "$2a^3$" },
+                            { key: "c", text: "$3a^5$" },
+                            { key: "d", text: "$5a^3$" }
+                        ],
+                        correctOption: "b",
+                        solutionSteps: [
+                            "$\\sqrt[5]{32a^{15}} = \\sqrt[5]{2^5 \\cdot (a^3)^5} = 2a^3$.",
+                            "الإجابة الصحيحة هي <strong>(b) $2a^3$</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-5",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (5)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "إذا كانت الدالة $Q = 12.5\\sqrt[3]{m^2}$ فإن قيمة الدالة عند $m = 21$ لأقرب ثلاث منازل عشرية هي:",
+                        options: [
+                            { key: "a", text: "$95.146$" },
+                            { key: "b", text: "$7.612$" },
+                            { key: "c", text: "$59.317$" },
+                            { key: "d", text: "$2.759$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "$Q = 12.5 \\times \\sqrt[3]{21^2} = 12.5 \\times \\sqrt[3]{441} \\approx 12.5 \\times 7.61166 \\approx 95.146$.",
+                            "الإجابة الصحيحة هي <strong>(a) 95.146</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-6",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (6)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "الشكل الذي يمثل تمثيلاً لدالة الاضمحلال الأسي بيانياً هو:",
+                        diagram: SVG_ASSETS.expDecayOptions2022,
+                        options: [
+                            { key: "a", text: "الشكل (a)" },
+                            { key: "b", text: "الشكل (b)" },
+                            { key: "c", text: "الشكل (c)" },
+                            { key: "d", text: "الشكل (d)" }
+                        ],
+                        correctOption: "b",
+                        solutionSteps: [
+                            "دالة الاضمحلال الأسي $f(x) = b^x$ حيث $0 < b < 1$ يقع منحناها فوق محور $x$ ويتناقص من اليسار إلى اليمين ماراً بالنقطة $(0,1)$.",
+                            "الشكل المطابق لذلك هو <strong>(b)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-7",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (7)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "الصورة اللوغاريتمية للمعادلة الأسية $5^3 = 125$ هي:",
+                        options: [
+                            { key: "a", text: "$\\log_{125} 5 = 3$" },
+                            { key: "b", text: "$\\log_{125} 3 = 5$" },
+                            { key: "c", text: "$\\log_5 125 = 3$" },
+                            { key: "d", text: "$\\log_5 3 = 125$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "$b^x = y \\iff \\log_b y = x \\implies 5^3 = 125 \\iff \\log_5 125 = 3$.",
+                            "الإجابة الصحيحة هي <strong>(c)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-8",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (8)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "باستعمال الآلة الحاسبة قيمة $\\log 7$ مقرباً لأقرب عُشر هي:",
+                        options: [
+                            { key: "a", text: "$0.845$" },
+                            { key: "b", text: "$0.84$" },
+                            { key: "c", text: "$0.85$" },
+                            { key: "d", text: "$0.8$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "$\\log 7 \\approx 0.845098...$ وبالتقريب لأقرب عُشر (منزلة عشرية واحدة) يكون الناتج $0.8$.",
+                            "الإجابة الصحيحة هي <strong>(d) 0.8</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-9",
+                        mainQuestion: "السؤال الأول (18 درجة — درجتان لكل فقرة)",
+                        subLabel: "فقرة (9)",
+                        type: "mcq",
+                        marks: 2,
+                        text: "قيمة $x$ في المعادلة $\\log_4 16 = x$ هي:",
+                        options: [
+                            { key: "a", text: "$16$" },
+                            { key: "b", text: "$8$" },
+                            { key: "c", text: "$4$" },
+                            { key: "d", text: "$2$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "$\\log_4 16 = x \\iff 4^x = 16 = 4^2 \\implies x = 2$.",
+                            "الإجابة الصحيحة هي <strong>(d) 2</strong>."
+                        ]
+                    },
+
+                    // --- السؤال الثاني (13 درجة) ---
+                    {
+                        id: "2-1",
+                        mainQuestion: "السؤال الثاني (13 درجة)",
+                        subLabel: "فقرة (1) — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "حدد ما إذا كانت كل من $f(x) = -\\frac{1}{2}x + 2$ ، $g(x) = -2x + 4$ معكوساً للأخرى أم لا، وفسر إجابتك.",
+                        quickOptions: [
+                            { key: "a", text: "نعم، كل منهما معكوس للآخر لأن $[f \\circ g](x) = [g \\circ f](x) = x$" },
+                            { key: "b", text: "لا، ليست معكوساً للأخرى لأن $[f \\circ g](x) = -x$" },
+                            { key: "c", text: "لا، لأن $[g \\circ f](x) = x + 4$" },
+                            { key: "d", text: "نعم، لأن حاصل ضربهما يساوي $1$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>أولاً: إيجاد $[f \\circ g](x)$ (3 درجات):</strong><br>$\\begin{aligned}[f \\circ g](x) &= f[g(x)] \\quad (0.5) \\\\ &= f[-2x + 4] \\quad (0.5) \\\\ &= -\\frac{1}{2}(-2x + 4) + 2 \\quad (1) \\\\ &= x - 2 + 2 = x \\quad (1)\\end{aligned}$",
+                            "<strong>ثانياً: إيجاد $[g \\circ f](x)$ (2.5 درجة):</strong><br>$\\begin{aligned}[g \\circ f](x) &= g[f(x)] \\quad (0.5) \\\\ &= g\\left[-\\frac{1}{2}x + 2\\right] \\quad (0.5) \\\\ &= -2\\left(-\\frac{1}{2}x + 2\\right) + 4 \\quad (0.5) \\\\ &= x - 4 + 4 = x \\quad (1)\\end{aligned}$",
+                            "<strong>الاستنتاج (0.5 درجة):</strong> بما أن $[f \\circ g](x) = [g \\circ f](x) = x$، إذن كلٌّ من الدالتين تمثل معكوساً للآخر."
+                        ]
+                    },
+                    {
+                        id: "2-2",
+                        mainQuestion: "السؤال الثاني (13 درجة)",
+                        subLabel: "فقرة (2) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "أوجد محيط الشكل المجاور بدون استخدام الآلة الحاسبة.",
+                        diagram: SVG_ASSETS.rect2022,
+                        quickOptions: [
+                            { key: "a", text: "$(4\\sqrt{5} + 12)\\text{ cm}$" },
+                            { key: "b", text: "$(2\\sqrt{5} + 6)\\text{ cm}$" },
+                            { key: "c", text: "$(8\\sqrt{5} + 12)\\text{ cm}$" },
+                            { key: "d", text: "$(4\\sqrt{5} + 4)\\text{ cm}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> قانون محيط المستطيل: $P = 2[(3\\sqrt{5} + 2) + (4 - \\sqrt{5})]$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> نجمع الحدود المتشابهة داخل القوس: $P = 2[2\\sqrt{5} + 6]$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> نوزع الضرب: $P = (4\\sqrt{5} + 12)\\text{ cm}$"
+                        ]
+                    },
+                    {
+                        id: "2-3",
+                        mainQuestion: "السؤال الثاني (13 درجة)",
+                        subLabel: "فقرة (3) — 4 درجات",
+                        type: "essay",
+                        marks: 4,
+                        text: "بسط التعبير الآتي: $5\\sqrt[3]{100a^2} \\cdot \\sqrt[3]{10a}$",
+                        quickOptions: [
+                            { key: "a", text: "$50a$" },
+                            { key: "b", text: "$5a$" },
+                            { key: "c", text: "$50a^3$" },
+                            { key: "d", text: "$10a$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> نضرب ما تحت الجذر التكعيبي: $= 5\\sqrt[3]{100a^2 \\cdot 10a}$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> نحلل إلى مكعبات كاملة: $= 5\\sqrt[3]{10^2 \\cdot 10 \\cdot a^2 \\cdot a} = 5\\sqrt[3]{10^3 \\cdot a^3}$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> نوزع الجذر: $= 5 \\cdot \\sqrt[3]{10^3} \\cdot \\sqrt[3]{a^3} = 5 \\cdot 10 \\cdot a$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> الناتج النهائي $= 50a$"
+                        ]
+                    },
+
+                    // --- السؤال الثالث (21 درجة) ---
+                    {
+                        id: "3-1",
+                        mainQuestion: "السؤال الثالث (21 درجة)",
+                        subLabel: "فقرة (1) — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "دون استعمال الآلة الحاسبة إذا كان $\\log_4 5 = 1.1610$ ، $\\log_4 3 = 0.7925$ فأوجد قيمة $\\log_4 45$ لأقرب جزئين من عشرة.",
+                        quickOptions: [
+                            { key: "a", text: "$2.75$" },
+                            { key: "b", text: "$1.95$" },
+                            { key: "c", text: "$3.12$" },
+                            { key: "d", text: "$2.38$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $\\log_4 45 = \\log_4(5 \\times 9)$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $= \\log_4 5 + \\log_4 9$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $= \\log_4 5 + \\log_4 3^2$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> $= \\log_4 5 + 2\\log_4 3$",
+                            "<strong>الخطوة 5 (1 درجة):</strong> $\\approx 1.1610 + 2 \\times 0.7925$",
+                            "<strong>الخطوة 6 (1 درجة):</strong> $\\approx 2.75$"
+                        ]
+                    },
+                    {
+                        id: "3-2",
+                        mainQuestion: "السؤال الثالث (21 درجة)",
+                        subLabel: "فقرة (2) — 5 درجات",
+                        type: "essay",
+                        marks: 5,
+                        text: "باستعمال خصائص اللوغاريتمات اكتب المقدار الآتي على صورة لوغاريتم واحد (حيث $x, y, z$ أعداد حقيقية موجبة):<br>$2\\log_9 x + 3\\log_9 y - 4\\log_9 z$",
+                        quickOptions: [
+                            { key: "a", text: "$\\log_9 \\frac{x^2 \\cdot y^3}{z^4}$" },
+                            { key: "b", text: "$\\log_9 (x^2 y^3 z^4)$" },
+                            { key: "c", text: "$\\log_9 \\frac{2x \\cdot 3y}{4z}$" },
+                            { key: "d", text: "$\\log_9 \\frac{x^2 + y^3}{z^4}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (3 درجات — درجة لكل حد):</strong> خاصية القوة:<br>$2\\log_9 x + 3\\log_9 y - 4\\log_9 z = \\log_9 x^2 + \\log_9 y^3 - \\log_9 z^4$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> خاصية الضرب: $= \\log_9(x^2 \\cdot y^3) - \\log_9 z^4$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> خاصية القسمة: $= \\log_9 \\frac{x^2 \\cdot y^3}{z^4}$"
+                        ]
+                    },
+                    {
+                        id: "3-3",
+                        mainQuestion: "السؤال الثالث (21 درجة)",
+                        subLabel: "فقرة (3) — 4 درجات",
+                        type: "essay",
+                        marks: 4,
+                        text: "يتكاثر نحل في خلية بمعدل $40\\%$ كل أسبوع. إذا كان عدد النحل في البداية $70$ نحلة. اكتب معادلة أسية تمثل عدد النحل بعد $t$ أسبوع، ثم قدر عدد النحل بعد $8$ أسابيع.",
+                        quickOptions: [
+                            { key: "a", text: "$y = 70(1.4)^t$ ، وبعد $8$ أسابيع $\\approx 1033$ نحلة" },
+                            { key: "b", text: "$y = 70(0.6)^t$ ، وبعد $8$ أسابيع $\\approx 12$ نحلة" },
+                            { key: "c", text: "$y = 70(1.04)^t$ ، وبعد $8$ أسابيع $\\approx 96$ نحلة" },
+                            { key: "d", text: "$y = 40(1.7)^t$ ، وبعد $8$ أسابيع $\\approx 2790$ نحلة" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>أولاً: المعادلة الأسية (2 درجتان):</strong><br>نستخدم معادلة النمو الأسي $y = a(1+r)^t$ (1 درجة)<br>$y = 70(1+0.4)^t \\implies y = 70(1.4)^t$ (1 درجة)",
+                            "<strong>ثانياً: عدد النحل بعد 8 أسابيع (2 درجتان):</strong><br>$y = 70(1.4)^8$ (1 درجة)<br>$y \\approx 1033$ نحلة تقريباً (1 درجة)"
+                        ]
+                    },
+                    {
+                        id: "3-4",
+                        mainQuestion: "السؤال الثالث (21 درجة)",
+                        subLabel: "فقرة (4) — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "حل المعادلة الأسية الآتية:<br>$\\left(\\frac{1}{2}\\right)^{4x+1} = (8)^{2x+3}$",
+                        quickOptions: [
+                            { key: "a", text: "$x = -1$" },
+                            { key: "b", text: "$x = 1$" },
+                            { key: "c", text: "$x = -2$" },
+                            { key: "d", text: "$x = \\frac{1}{2}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> نوحّد الأساسات للأساس $2$: $(2^{-1})^{4x+1} = (2^3)^{2x+3}$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> نضرب الأسس: $2^{-4x-1} = 2^{6x+9}$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> نساوي الأسس: $-4x - 1 = 6x + 9$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> نجمع الحدود المتشابهة: $-4x - 6x = 1 + 9$",
+                            "<strong>الخطوة 5 (1 درجة):</strong> $-10x = 10$",
+                            "<strong>الخطوة 6 (1 درجة):</strong> $x = -1$"
+                        ]
+                    },
+
+                    // --- السؤال الرابع (8 درجات) ---
+                    {
+                        id: "4-1",
+                        mainQuestion: "السؤال الرابع (8 درجات)",
+                        subLabel: "فقرة (i) — 2 درجتان",
+                        type: "essay",
+                        marks: 2,
+                        text: "استعمل الدالة الجذرية $d(x) = \\sqrt{x+3} - 2$ للإجابة عما يأتي:<br><strong>(i) أكمل الجدول الآتي:</strong>",
+                        tableHtml: `
+                            <table class="w-full max-w-md mx-auto border-collapse border border-slate-400 text-center font-bold text-base" dir="ltr">
+                                <tr class="bg-indigo-100 text-indigo-950">
+                                    <th class="border border-slate-400 p-2">x</th>
+                                    <td class="border border-slate-400 p-2">-3</td>
+                                    <td class="border border-slate-400 p-2">-2</td>
+                                    <td class="border border-slate-400 p-2">1</td>
+                                    <td class="border border-slate-400 p-2">6</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <th class="border border-slate-400 p-2">d(x)</th>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                </tr>
+                            </table>
+                        `,
+                        quickOptions: [
+                            { key: "a", text: "$d(x) = -2 , -1 , 0 , 1$" },
+                            { key: "b", text: "$d(x) = 2 , 1 , 0 , -1$" },
+                            { key: "c", text: "$d(x) = -2 , 0 , 1 , 2$" },
+                            { key: "d", text: "$d(x) = 0 , 1 , 2 , 3$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "عند $x = -3$: $d(-3) = \\sqrt{-3+3} - 2 = 0 - 2 = -2$ (0.5 درجة)",
+                            "عند $x = -2$: $d(-2) = \\sqrt{-2+3} - 2 = 1 - 2 = -1$ (0.5 درجة)",
+                            "عند $x = 1$: $d(1) = \\sqrt{1+3} - 2 = 2 - 2 = 0$ (0.5 درجة)",
+                            "عند $x = 6$: $d(6) = \\sqrt{6+3} - 2 = 3 - 2 = 1$ (0.5 درجة)"
+                        ]
+                    },
+                    {
+                        id: "4-2",
+                        mainQuestion: "السؤال الرابع (8 درجات)",
+                        subLabel: "فقرة (ii) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>(ii)</strong> مثّل الدالة $d(x) = \\sqrt{x+3} - 2$ بيانياً مستعملاً القيم التي حصلت عليها في الجدول: $(-3,-2), (-2,-1), (1,0), (6,1)$.",
+                        diagram: SVG_ASSETS.emptyGrid2022,
+                        solutionDiagram: SVG_ASSETS.solvedGrid2022,
+                        quickOptions: [
+                            { key: "a", text: "نقطة البداية $(-3,-2)$ والمنحنى يتجه لليمين والأعلى ماراً بالنقاط $(-2,-1), (1,0), (6,1)$" },
+                            { key: "b", text: "نقطة البداية $(3,-2)$ والمنحنى يتجه لليسار" },
+                            { key: "c", text: "نقطة البداية $(-3,2)$ والمنحنى يتجه للأسفل" },
+                            { key: "d", text: "نقطة البداية $(0,-2)$ والمنحنى خط مستقيم" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>تمثيل النقاط (2 درجتان):</strong> تعيين النقاط $(-3,-2)$، $(-2,-1)$، $(1,0)$، $(6,1)$ بدقة على الشبكة.",
+                            "<strong>التوصيل (1 درجة):</strong> توصيل النقاط بمنحنى أملس يبدأ من $(-3,-2)$ ويمتد بسهم نحو اليمين والأعلى."
+                        ]
+                    },
+                    {
+                        id: "4-3",
+                        mainQuestion: "السؤال الرابع (8 درجات)",
+                        subLabel: "فقرة (iii) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>(iii) أكمل الفراغ:</strong><br>التمثيل البياني للدالة $d(x) = \\sqrt{x+3} - 2$ هو تحويل للتمثيل البياني $f(x) = \\sqrt{x}$ مع إزاحة بمقدار ...................... و ......................",
+                        quickOptions: [
+                            { key: "a", text: "وحدتين للأسفل وثلاث وحدات لليسار" },
+                            { key: "b", text: "وحدتين للأعلى وثلاث وحدات لليمين" },
+                            { key: "c", text: "ثلاث وحدات لليمين ووحدتين للأسفل" },
+                            { key: "d", text: "ثلاث وحدات للأعلى ووحدتين لليسار" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "التمثيل البياني للدالة $d(x)$ هو تحويل للتمثيل البياني $f(x) = \\sqrt{x}$ مع إزاحة بمقدار <strong>وحدتين للأسفل</strong> (1.5 درجة) و <strong>ثلاث وحدات لليسار</strong> (1.5 درجة)."
+                        ]
+                    }
+                ]
+            },
+
+            // =========================================================================
+            // النموذج 2: امتحان نهاية الفصل الدراسي الأول 2023 / 2024 م (60 درجة)
+            // =========================================================================
+            {
+                id: "2023-2024",
+                yearTitle: "امتحان نهاية الفصل الدراسي الأول 2023 / 2024 م",
+                courseCode: "ريض 817",
+                track: "المسار: التلمذة المهنية — الزمن: ساعة ونصف — 60 درجة",
+                colorTheme: "blue",
+                description: "الامتحان الرسمي الكامل (4 أسئلة رئيسية): السؤال الأول (10 فقرات × 1.5 درجة = 15 درجة)، السؤال الثاني (14 درجة)، السؤال الثالث (23 درجة)، والسؤال الرابع (8 درجات).",
+                questions: [
+                    // --- السؤال الأول (15 درجة - درجة ونصف لكل فقرة) ---
+                    {
+                        id: "1-1",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (1)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "إذا كانت $h(x)=\\{(3,6),(1,-1),(6,1)\\}$ ، $g(x)=\\{(2,6),(9,4),(6,7),(0,1)\\}$ فإن $[h \\circ g](2)$ تساوي:",
+                        options: [
+                            { key: "a", text: "$7$" },
+                            { key: "b", text: "$6$" },
+                            { key: "c", text: "$3$" },
+                            { key: "d", text: "$1$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "من أزواج $g(x)$ نجد $(2, 6)$ أي $g(2) = 6$.",
+                            "نعوض في $h$: $[h \\circ g](2) = h(g(2)) = h(6) = 1$.",
+                            "الإجابة الصحيحة هي <strong>(d) 1</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-2",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (2)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "إذا كانت الأزواج المرتبة للعلاقة $\\{(1,0),(4,6),(0,6)\\}$ تمثل إحداثيات رؤوس مثلث، فإن معكوس هذه العلاقة هو:",
+                        options: [
+                            { key: "a", text: "$\\{(0,1),(6,4),(6,0)\\}$" },
+                            { key: "b", text: "$\\{(0,1),(4,6),(0,6)\\}$" },
+                            { key: "c", text: "$\\{(1,0),(6,4),(0,6)\\}$" },
+                            { key: "d", text: "$\\{(1,0),(4,6),(0,6)\\}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "لإيجاد معكوس العلاقة نبدل الإحداثي $x$ مع الإحداثي $y$ في كل زوج مرتب: $(1,0)\\to(0,1)$ ، $(4,6)\\to(6,4)$ ، $(0,6)\\to(6,0)$.",
+                            "الإجابة المعتمدة في نموذج الوزارة هي <strong>(a)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-3",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (3)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "مدى الدالة $d(x) = \\sqrt{x - 3}$ هو:",
+                        options: [
+                            { key: "a", text: "$\\{y \\mid y \\ge 0\\}$" },
+                            { key: "b", text: "$\\{y \\mid y \\ge 3\\}$" },
+                            { key: "c", text: "$\\{x \\mid x \\ge 0\\}$" },
+                            { key: "d", text: "$\\{x \\mid x \\ge 3\\}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "الإزاحة الرأسية $k = 0$، إذن المدى هو $\\{y \\mid y \\ge 0\\}$ — الإجابة الصحيحة <strong>(a)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-4",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (4)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "التعبير الجذري الذي في أبسط صورة يساوي $|t^3|$ هو:",
+                        options: [
+                            { key: "a", text: "$\\sqrt[6]{t^6}$" },
+                            { key: "b", text: "$\\sqrt[3]{t^9}$" },
+                            { key: "c", text: "$\\sqrt{t^6}$" },
+                            { key: "d", text: "$\\sqrt[3]{x^6}$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "الجذر التربيعي (دليله زوجي $2$) لـ $t^6$ يعطي $t^{6/2} = t^3$ وبما أن الأس الناتج فردي نضع القيمة المطلقة $|t^3|$.",
+                            "الإجابة الصحيحة هي <strong>(c) $\\sqrt{t^6}$</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-5",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (5)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "التعبير الجذري المكافئ للتعبير $n^{\\frac{2}{5}}$ هو:",
+                        options: [
+                            { key: "a", text: "$\\sqrt{n^5}$" },
+                            { key: "b", text: "$\\sqrt[5]{n}$" },
+                            { key: "c", text: "$n\\sqrt[5]{n}$" },
+                            { key: "d", text: "$\\sqrt[5]{n^2}$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "$n^{\\frac{2}{5}} = \\sqrt[5]{n^2}$ (المقام هو دليل الجذر والبسط هو الأس).",
+                            "الإجابة الصحيحة هي <strong>(d) $\\sqrt[5]{n^2}$</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-6",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (6)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "إذا كانت $A$ تمثل مساحة سطح مربع معطاة، ويمكن إيجاد طول ضلع المربع $l$ باستعمال القانون $l = A^{\\frac{1}{2}}$، فإن طول ضلع حديقة مربعة الشكل مساحتها $196\\text{ m}^2$ بالمتر يساوي:",
+                        options: [
+                            { key: "a", text: "$56$" },
+                            { key: "b", text: "$28$" },
+                            { key: "c", text: "$14$" },
+                            { key: "d", text: "$13$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "$l = (196)^{\\frac{1}{2}} = \\sqrt{196} = 14\\text{ m}$ — الإجابة الصحيحة <strong>(c) 14</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-7",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (7)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "الدالة التي تمثل دالة الاضمحلال الأسي من الدوال الآتية هي:",
+                        options: [
+                            { key: "a", text: "$f(x) = (3)^x$" },
+                            { key: "b", text: "$f(x) = (3.3)^x$" },
+                            { key: "c", text: "$f(x) = (0.3)^x$" },
+                            { key: "d", text: "$f(x) = (3.03)^x$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "في دالة الاضمحلال الأسي $f(x) = b^x$ يكون $0 < b < 1$. هنا $b = 0.3$ يحقق الشرط.",
+                            "الإجابة الصحيحة هي <strong>(c) $f(x) = (0.3)^x$</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-8",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (8)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "الصورة اللوغاريتمية للمعادلة الأسية $4^3 = 64$ هي:",
+                        options: [
+                            { key: "a", text: "$\\log_3 3 = 64$" },
+                            { key: "b", text: "$\\log_3 64 = 4$" },
+                            { key: "c", text: "$\\log_4 3 = 64$" },
+                            { key: "d", text: "$\\log_4 64 = 3$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "$4^3 = 64 \\iff \\log_4 64 = 3$ — الإجابة الصحيحة <strong>(d)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-9",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (9)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "باستعمال الآلة الحاسبة قيمة $\\log 9$ مقرباً لأقرب جزء من عشرة آلاف هي:",
+                        options: [
+                            { key: "a", text: "$1$" },
+                            { key: "b", text: "$0.95$" },
+                            { key: "c", text: "$0.954$" },
+                            { key: "d", text: "$0.9542$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "$\\log 9 = 0.9542425... \\approx 0.9542$ — الإجابة الصحيحة <strong>(d)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-10",
+                        mainQuestion: "السؤال الأول (15 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (10)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "قيمة $x$ في المعادلة $\\log_3 x = 4$ هي:",
+                        options: [
+                            { key: "a", text: "$3$" },
+                            { key: "b", text: "$12$" },
+                            { key: "c", text: "$64$" },
+                            { key: "d", text: "$81$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "$\\log_3 x = 4 \\iff x = 3^4 = 81$ — الإجابة الصحيحة <strong>(d) 81</strong>."
+                        ]
+                    },
+
+                    // --- السؤال الثاني (14 درجة) ---
+                    {
+                        id: "2-1",
+                        mainQuestion: "السؤال الثاني (14 درجة)",
+                        subLabel: "فقرة (1) — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "حدد ما إذا كانت كل من الدالتين $f(x) = 3x - 6$ ، $g(x) = \\frac{x}{3} - 6$ تمثل كل منهما معكوساً للأخرى أم لا، وفسر إجابتك.",
+                        quickOptions: [
+                            { key: "a", text: "لا تمثل معكوساً للأخرى لأن $[f \\circ g](x) = x - 24 \\ne x$ و $[g \\circ f](x) = x - 8 \\ne x$" },
+                            { key: "b", text: "نعم، كل منهما معكوس للأخرى لأن $[f \\circ g](x) = x$" },
+                            { key: "c", text: "لا، لأن $[f \\circ g](x) = x + 6$" },
+                            { key: "d", text: "نعم، لأن ميل إحداهما مقلوب ميل الأخرى" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>ملاحظة النموذج:</strong> يُكتفى بأحد الحلين (5 درجات للخطوات + 1 درجة للاستنتاج):",
+                            "<strong>الحل الأول:</strong><br>$\\begin{aligned}[f \\circ g](x) &= f[g(x)] \\quad (1) \\\\ &= f\\left[\\frac{x}{3} - 6\\right] \\quad (1) \\\\ &= 3\\left(\\frac{x}{3} - 6\\right) - 6 \\quad (1) \\\\ &= x - 18 - 6 = x - 24 \\quad (2)\\end{aligned}$",
+                            "<strong>أو حل آخر:</strong><br>$\\begin{aligned}[g \\circ f](x) &= g[f(x)] = g[3x - 6] \\\\ &= \\frac{3x - 6}{3} - 6 = x - 2 - 6 = x - 8\\end{aligned}$",
+                            "<strong>التفسير (1 درجة):</strong> بما أن $[g \\circ f](x) \\ne x$ (أو $[f \\circ g](x) \\ne x$)، فإن الدالتين كلٌّ منهما <strong>لا تمثل معكوساً للأخرى</strong>."
+                        ]
+                    },
+                    {
+                        id: "2-2a",
+                        mainQuestion: "السؤال الثاني (14 درجة)",
+                        subLabel: "فقرة (2 - a) — 5 درجات",
+                        type: "essay",
+                        marks: 5,
+                        text: "بسط التعبير الجذري الآتي موضحاً خطوات الحل:<br>$a)\\quad \\sqrt{49} + 3\\sqrt{45} + \\sqrt{20}$",
+                        quickOptions: [
+                            { key: "a", text: "$7 + 11\\sqrt{5}$" },
+                            { key: "b", text: "$7 + 5\\sqrt{5}$" },
+                            { key: "c", text: "$18\\sqrt{5}$" },
+                            { key: "d", text: "$7 + 9\\sqrt{5}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (3 درجات):</strong> نبسط كل جذر: $\\sqrt{49} = 7$ ، $\\sqrt{45} = 3\\sqrt{5}$ ، $\\sqrt{20} = 2\\sqrt{5}$<br>$= 7 + 3 \\cdot 3\\sqrt{5} + 2\\sqrt{5}$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $= 7 + 9\\sqrt{5} + 2\\sqrt{5}$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> نجمع الجذور المتشابهة: $= 7 + 11\\sqrt{5}$"
+                        ]
+                    },
+                    {
+                        id: "2-2b",
+                        mainQuestion: "السؤال الثاني (14 درجة)",
+                        subLabel: "فقرة (2 - b) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "بسط التعبير الجذري الآتي موضحاً خطوات الحل:<br>$b)\\quad (3 + 2\\sqrt{5})(4 - \\sqrt{5})$",
+                        quickOptions: [
+                            { key: "a", text: "$2 + 5\\sqrt{5}$" },
+                            { key: "b", text: "$22 + 5\\sqrt{5}$" },
+                            { key: "c", text: "$2 - 5\\sqrt{5}$" },
+                            { key: "d", text: "$12 - 10\\sqrt{5}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (2 درجتان):</strong> نفك الأقواس بالتوزيع:<br>$(3 + 2\\sqrt{5})(4 - \\sqrt{5}) = 12 - 3\\sqrt{5} + 8\\sqrt{5} - 10$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> نجمع الحدود المتشابهة: $= 2 + 5\\sqrt{5}$"
+                        ]
+                    },
+
+                    // --- السؤال الثالث (23 درجة) ---
+                    {
+                        id: "3-1",
+                        mainQuestion: "السؤال الثالث (23 درجة)",
+                        subLabel: "فقرة (1) — 5 درجات",
+                        type: "essay",
+                        marks: 5,
+                        text: "استعمل $\\log_5 3 \\approx 0.682606$ ؛ لتقريب قيمة $\\log_5 15$.",
+                        quickOptions: [
+                            { key: "a", text: "$1.6826$" },
+                            { key: "b", text: "$0.6826$" },
+                            { key: "c", text: "$3.4130$" },
+                            { key: "d", text: "$2.6826$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $\\log_5 15 = \\log_5(3 \\times 5)$",
+                            "<strong>الخطوة 2 (2 درجتان):</strong> $= \\log_5 3 + \\log_5 5$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $\\approx 0.682606 + 1$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> $\\approx 1.6826$"
+                        ]
+                    },
+                    {
+                        id: "3-2",
+                        mainQuestion: "السؤال الثالث (23 درجة)",
+                        subLabel: "فقرة (2) — 7 درجات",
+                        type: "essay",
+                        marks: 7,
+                        text: "باستعمال خصائص اللوغاريتمات حل المعادلة اللوغاريتمية الآتية:<br>$4\\log_2 x - \\log_2 3 = \\log_2 27$",
+                        quickOptions: [
+                            { key: "a", text: "$x = 3$ (والحل $x = -3$ مرفوض)" },
+                            { key: "b", text: "$x = 3$ و $x = -3$" },
+                            { key: "c", text: "$x = 9$" },
+                            { key: "d", text: "$x = 81$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (2 درجتان):</strong> خاصية القوة والقسمة: $\\log_2 \\frac{x^4}{3} = \\log_2 27$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> خاصية المساواة: $\\frac{x^4}{3} = 27$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $x^4 = (27)(3) \\implies x^4 = 81$",
+                            "<strong>الخطوة 4 (2 درجتان):</strong> $x = 3 \\quad \\text{or} \\quad x = -3$",
+                            "<strong>الخطوة 5 (1 درجة):</strong> بما أن $\\log_2(-3)$ غير معرف فإن $-3$ مرفوض، وبذلك يكون الحل $x = 3$."
+                        ]
+                    },
+                    {
+                        id: "3-3",
+                        mainQuestion: "السؤال الثالث (23 درجة)",
+                        subLabel: "فقرة (3) — 5 درجات",
+                        type: "essay",
+                        marks: 5,
+                        text: "يتناقص عدد الحضور لمباريات كرة التنس بمعدل $6\\%$ لكل مباراة بعد خسارته في أحد المواسم، إذا كان عدد الحضور في المباراة الأولى $35000$ شخص. اكتب دالة أسية تمثل عدد الحضور بعد عدد $t$ من المباريات، ثم قدر عدد الحضور في المباراة $10$.",
+                        quickOptions: [
+                            { key: "a", text: "$y = 35000(0.94)^t$ ، وفي المباراة $10$ $\\approx 18852$ شخصاً" },
+                            { key: "b", text: "$y = 35000(1.06)^t$ ، وفي المباراة $10$ $\\approx 62679$ شخصاً" },
+                            { key: "c", text: "$y = 35000(0.4)^t$ ، وفي المباراة $10$ $\\approx 4$ أشخاص" },
+                            { key: "d", text: "$y = 35000(0.94)^t$ ، وفي المباراة $10$ $\\approx 21000$ شخصاً" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>أولاً: الدالة الأسية (3 درجات):</strong><br>نستخدم معادلة الاضمحلال الأسي: $y = a(1-r)^t$ (1 درجة)<br>$y = 35000(1 - 0.06)^t$ (1 درجة)<br>$y = 35000(0.94)^t$ (1 درجة)",
+                            "<strong>ثانياً: عدد الحضور في المباراة 10 (2 درجتان):</strong><br>$y = 35000(0.94)^{10}$ (1 درجة)<br>$y \\approx 18852$ تقريباً (1 درجة)"
+                        ]
+                    },
+                    {
+                        id: "3-4",
+                        mainQuestion: "السؤال الثالث (23 درجة)",
+                        subLabel: "فقرة (4) — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "حل المعادلة الأسية الآتية:<br>$(3)^{2x-5} = (9)^{3x-3}$",
+                        quickOptions: [
+                            { key: "a", text: "$x = \\frac{1}{4}$" },
+                            { key: "b", text: "$x = -\\frac{1}{4}$" },
+                            { key: "c", text: "$x = 4$" },
+                            { key: "d", text: "$x = \\frac{1}{2}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $(3)^{2x-5} = (3^2)^{3x-3}$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $3^{2x-5} = 3^{6x-6}$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $2x - 5 = 6x - 6$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> $2x - 6x = 5 - 6$",
+                            "<strong>الخطوة 5 (1 درجة):</strong> $-4x = -1$",
+                            "<strong>الخطوة 6 (1 درجة):</strong> $x = \\frac{1}{4}$"
+                        ]
+                    },
+
+                    // --- السؤال الرابع (8 درجات) ---
+                    {
+                        id: "4-1",
+                        mainQuestion: "السؤال الرابع (8 درجات)",
+                        subLabel: "فقرة (i) — 2 درجتان",
+                        type: "essay",
+                        marks: 2,
+                        text: "استعمل الدالة الجذرية $h(x) = -\\sqrt{x+2} + 1$ للإجابة عما يأتي:<br><strong>(i) أكمل الجدول الآتي:</strong>",
+                        tableHtml: `
+                            <table class="w-full max-w-md mx-auto border-collapse border border-slate-400 text-center font-bold text-base" dir="ltr">
+                                <tr class="bg-blue-100 text-blue-950">
+                                    <th class="border border-slate-400 p-2">x</th>
+                                    <td class="border border-slate-400 p-2">-2</td>
+                                    <td class="border border-slate-400 p-2">-1</td>
+                                    <td class="border border-slate-400 p-2">2</td>
+                                    <td class="border border-slate-400 p-2">7</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <th class="border border-slate-400 p-2">h(x)</th>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                </tr>
+                            </table>
+                        `,
+                        quickOptions: [
+                            { key: "a", text: "$h(x) = 1 , 0 , -1 , -2$" },
+                            { key: "b", text: "$h(x) = -1 , 0 , 1 , 2$" },
+                            { key: "c", text: "$h(x) = 1 , 2 , 3 , 4$" },
+                            { key: "d", text: "$h(x) = 0 , -1 , -2 , -3$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "عند $x = -2$: $h(-2) = -\\sqrt{-2+2} + 1 = 0 + 1 = 1$ (0.5 درجة)",
+                            "عند $x = -1$: $h(-1) = -\\sqrt{-1+2} + 1 = -1 + 1 = 0$ (0.5 درجة)",
+                            "عند $x = 2$: $h(2) = -\\sqrt{2+2} + 1 = -2 + 1 = -1$ (0.5 درجة)",
+                            "عند $x = 7$: $h(7) = -\\sqrt{7+2} + 1 = -3 + 1 = -2$ (0.5 درجة)"
+                        ]
+                    },
+                    {
+                        id: "4-2",
+                        mainQuestion: "السؤال الرابع (8 درجات)",
+                        subLabel: "فقرة (ii) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>(ii)</strong> مثّل الدالة $h(x) = -\\sqrt{x+2} + 1$ بيانياً مستعملاً القيم التي حصلت عليها في الجدول: $(-2,1), (-1,0), (2,-1), (7,-2)$.",
+                        diagram: SVG_ASSETS.emptyGrid2023,
+                        solutionDiagram: SVG_ASSETS.solvedGrid2023,
+                        quickOptions: [
+                            { key: "a", text: "نقطة البداية $(-2,1)$ والمنحنى يتجه لليمين والأسفل ماراً بالنقاط $(-1,0), (2,-1), (7,-2)$" },
+                            { key: "b", text: "نقطة البداية $(-2,1)$ والمنحنى يتجه للأعلى" },
+                            { key: "c", text: "نقطة البداية $(2,1)$ والمنحنى يتجه لليسار" },
+                            { key: "d", text: "نقطة البداية $(0,1)$ والمنحنى يتجه للأسفل" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>تمثيل النقاط (2 درجتان):</strong> تحديد النقاط $(-2,1)$، $(-1,0)$، $(2,-1)$، $(7,-2)$ على المستوى الإحداثي.",
+                            "<strong>التوصيل (1 درجة):</strong> توصيل النقاط بمنحنى أملس يبدأ من $(-2,1)$ ويتجه لليمين والأسفل."
+                        ]
+                    },
+                    {
+                        id: "4-3",
+                        mainQuestion: "السؤال الرابع (8 درجات)",
+                        subLabel: "فقرة (iii) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>(iii) أكمل الفراغات:</strong><br>التمثيل البياني للدالة $h(x) = -\\sqrt{x+2} + 1$ هو تحويل هندسي للتمثيل البياني للدالة الأم $f(x) = \\sqrt{x}$ تحت تأثير:<br>انعكاس حول محور ............. وإزاحة بمقدار ............. جهة ............. وإزاحة بمقدار ............. جهة .............",
+                        quickOptions: [
+                            { key: "a", text: "انعكاس حول محور $x$، إزاحة وحدتان جهة اليسار، وإزاحة وحدة واحدة جهة الأعلى" },
+                            { key: "b", text: "انعكاس حول محور $y$، إزاحة وحدتان جهة اليمين، وإزاحة وحدة واحدة جهة الأسفل" },
+                            { key: "c", text: "انعكاس حول محور $x$، إزاحة وحدتان جهة اليمين، وإزاحة وحدة واحدة جهة الأعلى" },
+                            { key: "d", text: "انعكاس حول محور $x$، إزاحة وحدة واحدة جهة اليسار، وإزاحة وحدتان جهة الأعلى" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "انعكاس حول محور <strong>$x$</strong> (1 درجة).",
+                            "وإزاحة بمقدار <strong>وحدتان</strong> (0.5 درجة) جهة <strong>اليسار</strong> (0.5 درجة).",
+                            "وإزاحة بمقدار <strong>وحدة واحدة</strong> (0.5 درجة) جهة <strong>الأعلى</strong> (0.5 درجة)."
+                        ]
+                    }
+                ]
+            },
+
+            // =========================================================================
+            // النموذج 3: امتحان نهاية الفصل الدراسي الأول 2024 / 2025 م (60 درجة)
+            // =========================================================================
+            {
+                id: "2024-2025",
+                yearTitle: "امتحان نهاية الفصل الدراسي الأول 2024 / 2025 م",
+                courseCode: "ريض 817 / 807",
+                track: "المسار: الفني والمهني — الزمن: ساعة ونصف — 60 درجة",
+                colorTheme: "emerald",
+                description: "الامتحان الرسمي الكامل (4 أسئلة رئيسية): السؤال الأول (8 فقرات × 1.5 درجة = 12 درجة)، السؤال الثاني أكمل (9 فقرات = 14 درجة)، السؤال الثالث (16 درجة)، والسؤال الرابع (18 درجة).",
+                questions: [
+                    // --- السؤال الأول (12 درجة - درجة ونصف لكل فقرة) ---
+                    {
+                        id: "1-1",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (1)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "إذا كان $f(x) = -2x^2 - 12$ ، $g(x) = x^2 + 22$ فإن $(f - g)(1)$ يساوي:",
+                        options: [
+                            { key: "A", text: "$37$" },
+                            { key: "B", text: "$-37$" },
+                            { key: "C", text: "$11$" },
+                            { key: "D", text: "$-11$" }
+                        ],
+                        correctOption: "B",
+                        solutionSteps: [
+                            "$f(1) = -2(1)^2 - 12 = -14$ ، و $g(1) = (1)^2 + 22 = 23$.",
+                            "$(f - g)(1) = f(1) - g(1) = -14 - 23 = -37$ — الإجابة الصحيحة <strong>(B) -37</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-2",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (2)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "معكوس العلاقة $\\{(2,3),(-1,4),(0,6)\\}$ هو:",
+                        options: [
+                            { key: "A", text: "$\\{(2,3),(-1,4),(0,6)\\}$" },
+                            { key: "B", text: "$\\{(-2,3),(1,4),(0,6)\\}$" },
+                            { key: "C", text: "$\\{(-2,-3),(1,-4),(0,-6)\\}$" },
+                            { key: "D", text: "$\\{(3,2),(4,-1),(6,0)\\}$" }
+                        ],
+                        correctOption: "D",
+                        solutionSteps: [
+                            "نعكس الإحداثيات $(x,y) \\to (y,x)$: $\\{(3,2),(4,-1),(6,0)\\}$ — الإجابة المعتمدة <strong>(D)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-3",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (3)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "$\\log_2 7$ في صورة لوغاريتم اعتيادي هي:",
+                        options: [
+                            { key: "A", text: "$\\frac{\\log_2 7}{\\log_7 2}$" },
+                            { key: "B", text: "$\\frac{\\log_{10} 7}{\\log_{10} 2}$" },
+                            { key: "C", text: "$\\frac{\\log_7 10}{\\log_2 10}$" },
+                            { key: "D", text: "$\\frac{\\log_{10} 2}{\\log_{10} 7}$" }
+                        ],
+                        correctOption: "B",
+                        solutionSteps: [
+                            "باستخدام صيغة تغيير الأساس: $\\log_2 7 = \\frac{\\log_{10} 7}{\\log_{10} 2}$ — الإجابة الصحيحة <strong>(B)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-4",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (4)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "مجال الدالة $h(x) = \\sqrt{x - 1} - 3$ هو:",
+                        options: [
+                            { key: "A", text: "$\\{x \\mid x \\ge 1\\}$" },
+                            { key: "B", text: "$\\{x \\mid x \\le 1\\}$" },
+                            { key: "C", text: "$\\{x \\mid x \\ge 3\\}$" },
+                            { key: "D", text: "$\\{x \\mid x \\le 3\\}$" }
+                        ],
+                        correctOption: "A",
+                        solutionSteps: [
+                            "ما تحت الجذر التربيعي أكبر من أو يساوي الصفر: $x - 1 \\ge 0 \\implies x \\ge 1$ — الإجابة <strong>(A)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-5",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (5)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "أبسط صورة للتعبير $\\sqrt[4]{16x^4}$:",
+                        options: [
+                            { key: "A", text: "$4x$" },
+                            { key: "B", text: "$4|x|$" },
+                            { key: "C", text: "$2x$" },
+                            { key: "D", text: "$2|x|$" }
+                        ],
+                        correctOption: "D",
+                        solutionSteps: [
+                            "$\\sqrt[4]{16x^4} = \\sqrt[4]{2^4 \\cdot x^4} = 2|x|$ (لأن دليل الجذر زوجي 4 والأس الناتج فردي 1) — الإجابة <strong>(D)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-6",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (6)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "قيمة التعبير $(64)^{\\frac{2}{3}}$ تساوي:",
+                        options: [
+                            { key: "A", text: "$32$" },
+                            { key: "B", text: "$8$" },
+                            { key: "C", text: "$16$" },
+                            { key: "D", text: "$4$" }
+                        ],
+                        correctOption: "C",
+                        solutionSteps: [
+                            "$(64)^{\\frac{2}{3}} = (\\sqrt[3]{64})^2 = 4^2 = 16$ — الإجابة الصحيحة <strong>(C) 16</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-7",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (7)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "$\\log_4 32 - \\log_4 8$ يساوي:",
+                        options: [
+                            { key: "A", text: "$1$" },
+                            { key: "B", text: "$4$" },
+                            { key: "C", text: "$3$" },
+                            { key: "D", text: "$2$" }
+                        ],
+                        correctOption: "A",
+                        solutionSteps: [
+                            "$\\log_4 32 - \\log_4 8 = \\log_4\\left(\\frac{32}{8}\\right) = \\log_4 4 = 1$ — الإجابة الصحيحة <strong>(A) 1</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-8",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف لكل فقرة)",
+                        subLabel: "فقرة (8)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "مدى الدالة $f(x) = \\left(\\frac{1}{2}\\right)^x$ هو:",
+                        options: [
+                            { key: "A", text: "$(-\\infty, 0)$" },
+                            { key: "B", text: "$[0, \\infty)$" },
+                            { key: "C", text: "$\\mathbb{R}^+$" },
+                            { key: "D", text: "$\\mathbb{R}$" }
+                        ],
+                        correctOption: "C",
+                        solutionSteps: [
+                            "مدى الدالة الأسية الأم $f(x) = b^x$ هو مجموعة الأعداد الحقيقية الموجبة $\\mathbb{R}^+$ — الإجابة <strong>(C)</strong>."
+                        ]
+                    },
+
+                    // --- السؤال الثاني: أكمل كلاً مما يأتي لتحصل على عبارات صحيحة (14 درجة) ---
+                    {
+                        id: "2-1",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (1) — 1 درجة",
+                        type: "essay",
+                        marks: 1,
+                        text: "الصورة الجذرية للتعبير $x^{\\frac{4}{3}}$ هي ....................",
+                        quickOptions: [
+                            { key: "a", text: "$\\sqrt[3]{x^4}$" },
+                            { key: "b", text: "$\\sqrt[4]{x^3}$" },
+                            { key: "c", text: "$\\sqrt{x^7}$" },
+                            { key: "d", text: "$4\\sqrt[3]{x}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "الإجابة النموذجية (1 درجة): $\\sqrt[3]{x^4}$"
+                        ]
+                    },
+                    {
+                        id: "2-2",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (2) — 1 درجة",
+                        type: "essay",
+                        marks: 1,
+                        text: "حل المعادلة الأسية $2^x = 16$ هو $x = ....................$",
+                        quickOptions: [
+                            { key: "a", text: "$4$" },
+                            { key: "b", text: "$8$" },
+                            { key: "c", text: "$3$" },
+                            { key: "d", text: "$2$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "$2^x = 2^4 \\implies x = 4$ (1 درجة)."
+                        ]
+                    },
+                    {
+                        id: "2-3",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (3) — 5 درجات",
+                        type: "essay",
+                        marks: 5,
+                        text: "التمثيل البياني للدالة $g(x) = -\\frac{1}{2}\\sqrt{x - 1} + 4$ هو تحويل للتمثيل البياني للدالة الأم $f(x) = \\sqrt{x}$ مع:<br>• انعكاس حول محور ............. و ............. رأسياً.<br>• إزاحة أفقية إلى ............. بمقدار ............. وإزاحة رأسية إلى ............. بمقدار .............",
+                        quickOptions: [
+                            { key: "a", text: "انعكاس حول محور $x$ ويضيق رأسياً، إزاحة أفقية إلى اليمين بمقدار $1$، وإزاحة رأسية إلى الأعلى بمقدار $4$" },
+                            { key: "b", text: "انعكاس حول محور $y$ ويتسع رأسياً، إزاحة أفقية إلى اليسار بمقدار $1$، وإزاحة رأسية إلى الأعلى بمقدار $4$" },
+                            { key: "c", text: "انعكاس حول محور $x$ ويضيق رأسياً، إزاحة أفقية إلى اليسار بمقدار $1$، وإزاحة رأسية إلى الأسفل بمقدار $4$" },
+                            { key: "d", text: "انعكاس حول محور $x$ ويتسع رأسياً، إزاحة أفقية إلى اليمين بمقدار $4$، وإزاحة رأسية إلى الأعلى بمقدار $1$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "• انعكاس حول محور <strong>$x$</strong> (1 درجة) و <strong>يضيق</strong> رأسياً (1 درجة).",
+                            "• إزاحة أفقية إلى <strong>اليمين</strong> بمقدار <strong>$1$</strong> (1.5 درجة).",
+                            "• وإزاحة رأسية إلى <strong>الأعلى</strong> بمقدار <strong>$4$</strong> (1.5 درجة)."
+                        ]
+                    },
+                    {
+                        id: "2-4",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (4) — 1 درجة",
+                        type: "essay",
+                        marks: 1,
+                        text: "الصورة الأسية للمعادلة $\\log_3 x = y$ هي: ....................",
+                        quickOptions: [
+                            { key: "a", text: "$3^y = x$" },
+                            { key: "b", text: "$x^3 = y$" },
+                            { key: "c", text: "$y^3 = x$" },
+                            { key: "d", text: "$3^x = y$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "الإجابة النموذجية (1 درجة): $3^y = x$"
+                        ]
+                    },
+                    {
+                        id: "2-5",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (5) — 1 درجة",
+                        type: "essay",
+                        marks: 1,
+                        text: "قيمة $\\log_3 27$ تساوي: ....................",
+                        quickOptions: [
+                            { key: "a", text: "$3$" },
+                            { key: "b", text: "$9$" },
+                            { key: "c", text: "$27$" },
+                            { key: "d", text: "$-3$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "$\\log_3 27 = \\log_3 3^3 = 3$ (1 درجة)."
+                        ]
+                    },
+                    {
+                        id: "2-6",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (6) — 1 درجة",
+                        type: "essay",
+                        marks: 1,
+                        text: "قيمة $\\log 5$ لأقرب منزلتين عشريتين تساوي: ....................",
+                        quickOptions: [
+                            { key: "a", text: "$0.70$" },
+                            { key: "b", text: "$0.69$" },
+                            { key: "c", text: "$0.50$" },
+                            { key: "d", text: "$1.70$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "$\\log 5 = 0.69897... \\approx 0.70$ (1 درجة)."
+                        ]
+                    },
+                    {
+                        id: "2-7",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (7) — 1 درجة",
+                        type: "essay",
+                        marks: 1,
+                        text: "إذا كان معكوس الدالة يمثل دالة أيضاً، فإن الدالة الأصلية تكون ....................",
+                        quickOptions: [
+                            { key: "a", text: "واحد لواحد" },
+                            { key: "b", text: "خطية" },
+                            { key: "c", text: "تربيعية" },
+                            { key: "d", text: "ثابتة" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "الإجابة النموذجية (1 درجة): <strong>واحد لواحد</strong>."
+                        ]
+                    },
+                    {
+                        id: "2-8",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (8) — 1 درجة",
+                        type: "essay",
+                        marks: 1,
+                        text: "الشرط الواجب توفره لتكون الدالة $f(x) = a^x$ دالة اضمحلال أسي هو ....................",
+                        quickOptions: [
+                            { key: "a", text: "$0 < a < 1$" },
+                            { key: "b", text: "$a > 1$" },
+                            { key: "c", text: "$a < 0$" },
+                            { key: "d", text: "$a = 1$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "الإجابة النموذجية (1 درجة): $0 < a < 1$"
+                        ]
+                    },
+                    {
+                        id: "2-9",
+                        mainQuestion: "السؤال الثاني: أكمل كلاً مما يأتي (14 درجة)",
+                        subLabel: "فقرة (9) — 2 درجتان",
+                        type: "essay",
+                        marks: 2,
+                        text: "إذا كان $\\log_a x = \\frac{1}{2}$ ، فإن $\\log_a x^2 = ....................$",
+                        quickOptions: [
+                            { key: "a", text: "$1$" },
+                            { key: "b", text: "$\\frac{1}{4}$" },
+                            { key: "c", text: "$2$" },
+                            { key: "d", text: "$\\frac{1}{2}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "$\\log_a x^2 = 2\\log_a x = 2\\left(\\frac{1}{2}\\right) = 1$ (2 درجتان)."
+                        ]
+                    },
+
+                    // --- السؤال الثالث (16 درجة) ---
+                    {
+                        id: "3-1",
+                        mainQuestion: "السؤال الثالث (16 درجة)",
+                        subLabel: "أولاً — 4 درجات",
+                        type: "essay",
+                        marks: 4,
+                        text: "<strong>أولاً:</strong> إذا كان $f(x) = x^3 - 3$ ، $g(x) = 2x - 1$ فأوجد $(g \\circ f)(x)$.",
+                        quickOptions: [
+                            { key: "a", text: "$2x^3 - 7$" },
+                            { key: "b", text: "$2x^3 - 4$" },
+                            { key: "c", text: "$(2x - 1)^3 - 3$" },
+                            { key: "d", text: "$2x^3 - 5$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $(g \\circ f)(x) = g(f(x))$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $= g(x^3 - 3)$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $= 2(x^3 - 3) - 1$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> $= 2x^3 - 6 - 1 = 2x^3 - 7$"
+                        ]
+                    },
+                    {
+                        id: "3-2",
+                        mainQuestion: "السؤال الثالث (16 درجة)",
+                        subLabel: "ثانياً — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "<strong>ثانياً:</strong> بسط التعبير الجذري:<br>$5\\sqrt{4a^2b^4} \\cdot \\sqrt{16a^6b^{10}}$",
+                        quickOptions: [
+                            { key: "a", text: "$40a^4|b^7|$" },
+                            { key: "b", text: "$40a^4b^7$" },
+                            { key: "c", text: "$20a^4|b^7|$" },
+                            { key: "d", text: "$40a^3b^7$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $= 5\\sqrt{4a^2b^4 \\times 16a^6b^{10}}$",
+                            "<strong>الخطوة 2 (1.5 درجة):</strong> $= 5\\sqrt{64a^8b^{14}}$",
+                            "<strong>الخطوة 3 (1.5 درجة):</strong> $= 5\\sqrt{64}\\sqrt{a^8}\\sqrt{b^{14}}$",
+                            "<strong>الخطوة 4 (2 درجتان):</strong> $= 5 \\times 8 \\times a^4 |b^7| = 40a^4|b^7|$"
+                        ]
+                    },
+                    {
+                        id: "3-3",
+                        mainQuestion: "السؤال الثالث (16 درجة)",
+                        subLabel: "ثالثاً — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "<strong>ثالثاً:</strong> أوجد معكوس الدالة $f(x) = -4x - 3$.",
+                        quickOptions: [
+                            { key: "a", text: "$f^{-1}(x) = -\\frac{x+3}{4}$" },
+                            { key: "b", text: "$f^{-1}(x) = \\frac{x-3}{4}$" },
+                            { key: "c", text: "$f^{-1}(x) = -4x + 3$" },
+                            { key: "d", text: "$f^{-1}(x) = \\frac{x+3}{4}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> نكتب الدالة بصورة معادلة: $y = -4x - 3$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> نبدل بين كل من المتغير $x$ والمتغير $y$: $x = -4y - 3$",
+                            "<strong>الخطوة 3 (2 درجتان):</strong> $-4y = x + 3 \\implies y = \\frac{x + 3}{-4}$",
+                            "<strong>الخطوة 4 (2 درجتان):</strong> $f^{-1}(x) = -\\frac{x+3}{4}$"
+                        ]
+                    },
+
+                    // --- السؤال الرابع (18 درجة) ---
+                    {
+                        id: "4-1",
+                        mainQuestion: "السؤال الرابع (18 درجة)",
+                        subLabel: "أولاً — 10 درجات",
+                        type: "essay",
+                        marks: 10,
+                        text: "<strong>أولاً:</strong> حل المعادلة اللوغاريتمية $\\log_2(x^2 - 16) = \\log_2 6x$ ، وتحقق من صحة الحل.",
+                        quickOptions: [
+                            { key: "a", text: "$x = 8$ (والحل $x = -2$ مرفوض)" },
+                            { key: "b", text: "$x = 8$ و $x = -2$" },
+                            { key: "c", text: "$x = -8$ و $x = 2$" },
+                            { key: "d", text: "$x = 4$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الحل (6 درجات):</strong><br>• $x^2 - 16 = 6x \\implies x^2 - 6x - 16 = 0$ (2 درجتان)<br>• بالتحليل: $(x - 8)(x + 2) = 0$ (2 درجتان)<br>• $x = 8 \\quad \\text{or} \\quad x = -2$ (2 درجتان)",
+                            "<strong>التحقق (4 درجات):</strong><br>• عند $x = 8$: $\\log_2(8^2 - 16) = \\log_2(6 \\times 8) \\implies \\log_2 48 = \\log_2 48$ ← <strong>الحل $8$ مقبول</strong> (2 درجتان)<br>• عند $x = -2$: $\\log_2((-2)^2 - 16) = \\log_2(6 \\times -2) \\implies \\log_2(-12) = \\log_2(-12)$ ← <strong>الحل $-2$ مرفوض</strong> (2 درجتان)"
+                        ]
+                    },
+                    {
+                        id: "4-2",
+                        mainQuestion: "السؤال الرابع (18 درجة)",
+                        subLabel: "ثانياً — 8 درجات",
+                        type: "essay",
+                        marks: 8,
+                        text: "<strong>ثانياً:</strong> لقياس مدى احتفاظ الطلاب بالمعلومات، يتم إعادة اختبارهم بعد وقت من تعلمها، ويمكن تقدير درجة سلمان في مادة الرياضيات بعد انتهاء الفصل الدراسي باستعمال المعادلة $h(t) = 90 - 5\\log_2(t + 1)$ حيث $t$ عدد الأشهر التي مضت بعد انتهاء الفصل الدراسي.<br>1) ما درجة سلمان بعد انتهاء الفصل الدراسي مباشرة $(t = 0)$؟<br>2) ما درجة سلمان بعد مضي $15$ شهراً من انتهاء الفصل الدراسي؟",
+                        quickOptions: [
+                            { key: "a", text: "عند $t = 0$: $90$ درجة ، وعند $t = 15$: $70$ درجة" },
+                            { key: "b", text: "عند $t = 0$: $85$ درجة ، وعند $t = 15$: $70$ درجة" },
+                            { key: "c", text: "عند $t = 0$: $90$ درجة ، وعند $t = 15$: $75$ درجة" },
+                            { key: "d", text: "عند $t = 0$: $90$ درجة ، وعند $t = 15$: $65$ درجة" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>1) درجة سلمان بعد انتهاء الفصل الدراسي مباشرة (4 درجات):</strong><br>$h(0) = 90 - 5\\log_2(0 + 1)$ (2 درجتان)<br>$h(0) = 90 - 5 \\times 0 = 90$ درجة (2 درجتان)",
+                            "<strong>2) درجة سلمان بعد 15 شهراً من انتهاء الفصل الدراسي (4 درجات):</strong><br>$h(15) = 90 - 5\\log_2(15 + 1) = 90 - 5\\log_2(16)$ (2 درجتان)<br>$h(15) = 90 - 5 \\times 4 = 70$ درجة (2 درجتان)"
+                        ]
+                    }
+                ]
+            },
+
+            // =========================================================================
+            // النموذج 4: امتحان الفصل الدراسي الأول 2025 / 2026 م (60 درجة)
+            // =========================================================================
+            {
+                id: "2025-2026",
+                yearTitle: "امتحان الفصل الدراسي الأول 2025 / 2026 م",
+                courseCode: "ريض 807 - 817",
+                track: "المسار: التعليم الفني والمهني — الزمن: ساعة ونصف — 60 درجة",
+                colorTheme: "amber",
+                description: "أحدث امتحان رسمي كامل (4 أسئلة رئيسية): السؤال الأول (8 فقرات × 1.5 درجة = 12 درجة)، السؤال الثاني (15 درجة)، السؤال الثالث (19 درجة)، والسؤال الرابع (14 درجة).",
+                questions: [
+                    // --- السؤال الأول (12 درجة - درجة ونصف على كل فقرة) ---
+                    {
+                        id: "1-1",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (1)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "إذا كانت $g(x) = x - 2$ ، $f(x) = x + 6$ ؛ فإن قيمة $(f + g)(1)$ تساوي:",
+                        options: [
+                            { key: "a", text: "$8$" },
+                            { key: "b", text: "$6$" },
+                            { key: "c", text: "$4$" },
+                            { key: "d", text: "$10$" }
+                        ],
+                        correctOption: "b",
+                        solutionSteps: [
+                            "$f(1) = 1 + 6 = 7$ ، و $g(1) = 1 - 2 = -1$.",
+                            "$(f + g)(1) = f(1) + g(1) = 7 + (-1) = 6$ — الإجابة الصحيحة <strong>(b) 6</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-2",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (2)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "التمثيل البياني للدالة $h(x) = \\sqrt{x - 2} + 6$ هو التمثيل البياني للدالة الأم $f(x) = \\sqrt{x}$ تحت تأثير إزاحة:",
+                        options: [
+                            { key: "a", text: "$2$ وحدات الى اليمين و $6$ وحدات الى الأعلى" },
+                            { key: "b", text: "$2$ وحدات الى اليسار و $6$ وحدات الى الأسفل" },
+                            { key: "c", text: "$2$ وحدات الى اليمين و $6$ وحدات الى الأسفل" },
+                            { key: "d", text: "$2$ وحدات الى اليسار و $6$ وحدات الى الأعلى" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "بمقارنة $h(x) = \\sqrt{x - h} + k$: نجد $h = 2$ (يمين) و $k = 6$ (أعلى).",
+                            "الإجابة الصحيحة هي <strong>(a)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-3",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (3)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "أبسط صورة للتعبير $\\sqrt[3]{-64r^6w^{15}}$ هي:",
+                        options: [
+                            { key: "a", text: "$4r^2w^5$" },
+                            { key: "b", text: "$-4r^3w^5$" },
+                            { key: "c", text: "$-4r^2w^5$" },
+                            { key: "d", text: "$|4r^2w^5|$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "$\\sqrt[3]{-64} = -4$ ، $\\sqrt[3]{r^6} = r^2$ ، $\\sqrt[3]{w^{15}} = w^5$ (لا نضع قيمة مطلقة لأن دليل الجذر فردي 3).",
+                            "الإجابة الصحيحة هي <strong>(c) $-4r^2w^5$</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-4",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (4)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "التعبير المكافئ لـ $(u^3)^{\\frac{2}{5}}$:",
+                        options: [
+                            { key: "a", text: "$u^{\\frac{6}{15}}$" },
+                            { key: "b", text: "$u^{\\frac{5}{15}}$" },
+                            { key: "c", text: "$u^{\\frac{6}{5}}$" },
+                            { key: "d", text: "$u^{\\frac{5}{8}}$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "عند رفع قوة إلى قوة نضرب الأسس: $(u^3)^{\\frac{2}{5}} = u^{3 \\times \\frac{2}{5}} = u^{\\frac{6}{5}}$.",
+                            "الإجابة الصحيحة هي <strong>(c) $u^{\\frac{6}{5}}$</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-5",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (5)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "حل المعادلة $(2)^{x+1} = 16$:",
+                        options: [
+                            { key: "a", text: "$x = 0$" },
+                            { key: "b", text: "$x = 1$" },
+                            { key: "c", text: "$x = 2$" },
+                            { key: "d", text: "$x = 3$" }
+                        ],
+                        correctOption: "d",
+                        solutionSteps: [
+                            "$2^{x+1} = 2^4 \\implies x + 1 = 4 \\implies x = 3$ — الإجابة الصحيحة <strong>(d) $x = 3$</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-6",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (6)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "ما قيمة $(125)^{\\frac{-1}{3}}$؟",
+                        options: [
+                            { key: "a", text: "$5$" },
+                            { key: "b", text: "$\\frac{-1}{5}$" },
+                            { key: "c", text: "$\\frac{1}{5}$" },
+                            { key: "d", text: "$-5$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "$(125)^{\\frac{-1}{3}} = \\frac{1}{(125)^{\\frac{1}{3}}} = \\frac{1}{\\sqrt[3]{125}} = \\frac{1}{5}$ — الإجابة الصحيحة <strong>(c)</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-7",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (7)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "قيمة $x$ في المعادلة $\\log_{25} x = 0.5$ هي:",
+                        options: [
+                            { key: "a", text: "$50$" },
+                            { key: "b", text: "$5$" },
+                            { key: "c", text: "$10$" },
+                            { key: "d", text: "$12.5$" }
+                        ],
+                        correctOption: "b",
+                        solutionSteps: [
+                            "$x = 25^{0.5} = 25^{\\frac{1}{2}} = \\sqrt{25} = 5$ — الإجابة الصحيحة <strong>(b) 5</strong>."
+                        ]
+                    },
+                    {
+                        id: "1-8",
+                        mainQuestion: "السؤال الأول (12 درجة — درجة ونصف على كل فقرة)",
+                        subLabel: "فقرة (8)",
+                        type: "mcq",
+                        marks: 1.5,
+                        text: "حل المعادلة $3^x = 5$ مقرباً إلى أقرب ثلاث منازل عشرية هو؟",
+                        options: [
+                            { key: "a", text: "$0.301$" },
+                            { key: "b", text: "$1.667$" },
+                            { key: "c", text: "$1.465$" },
+                            { key: "d", text: "$0.683$" }
+                        ],
+                        correctOption: "c",
+                        solutionSteps: [
+                            "$x = \\log_3 5 = \\frac{\\log 5}{\\log 3} \\approx \\frac{0.69897}{0.47712} \\approx 1.465$ — الإجابة الصحيحة <strong>(c)</strong>."
+                        ]
+                    },
+
+                    // --- السؤال الثاني (15 درجة) ---
+                    {
+                        id: "2-1a",
+                        mainQuestion: "السؤال الثاني (15 درجة)",
+                        subLabel: "فقرة (1 - a) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>1.</strong> إذا كان $g(x) = -3x$ ، $f(x) = 5x - 6$ فأوجد:<br>$a)\\quad (f - g)(x)$",
+                        quickOptions: [
+                            { key: "a", text: "$8x - 6$" },
+                            { key: "b", text: "$2x - 6$" },
+                            { key: "c", text: "$-8x + 6$" },
+                            { key: "d", text: "$8x + 6$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $(f - g)(x) = f(x) - g(x)$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $= 5x - 6 - (-3x)$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $= 8x - 6$"
+                        ]
+                    },
+                    {
+                        id: "2-1b",
+                        mainQuestion: "السؤال الثاني (15 درجة)",
+                        subLabel: "فقرة (1 - b) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>1.</strong> إذا كان $g(x) = -3x$ ، $f(x) = 5x - 6$ فأوجد:<br>$b)\\quad (f \\cdot g)(2)$",
+                        quickOptions: [
+                            { key: "a", text: "$-24$" },
+                            { key: "b", text: "$24$" },
+                            { key: "c", text: "$-12$" },
+                            { key: "d", text: "$-96$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1.5 درجة):</strong> $(f \\cdot g)(x) = f(x) \\cdot g(x) = (5x - 6) \\times (-3x) = -15x^2 + 18x$",
+                            "<strong>الخطوة 2 (1.5 درجة):</strong> $= -15(2)^2 + 18(2) = -60 + 36 = -24$"
+                        ]
+                    },
+                    {
+                        id: "2-1c",
+                        mainQuestion: "السؤال الثاني (15 درجة)",
+                        subLabel: "فقرة (1 - c) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>1.</strong> إذا كان $g(x) = -3x$ ، $f(x) = 5x - 6$ فأوجد:<br>$c)\\quad (g \\circ f)(x)$",
+                        quickOptions: [
+                            { key: "a", text: "$-15x + 18$" },
+                            { key: "b", text: "$-15x - 6$" },
+                            { key: "c", text: "$-15x - 18$" },
+                            { key: "d", text: "$15x - 18$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $(g \\circ f)(x) = g(f(x)) = g(5x - 6)$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $= -3(5x - 6)$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $= -15x + 18$"
+                        ]
+                    },
+                    {
+                        id: "2-2",
+                        mainQuestion: "السؤال الثاني (15 درجة)",
+                        subLabel: "فقرة (2) — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "<strong>2.</strong> أوجد معكوس الدالة $f(x) = 3x - 2$.",
+                        quickOptions: [
+                            { key: "a", text: "$f^{-1}(x) = \\frac{x+2}{3}$" },
+                            { key: "b", text: "$f^{-1}(x) = \\frac{x-2}{3}$" },
+                            { key: "c", text: "$f^{-1}(x) = 3x + 2$" },
+                            { key: "d", text: "$f^{-1}(x) = \\frac{x}{3} + 2$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $y = 3x - 2$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $x = 3y - 2$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $x + 2 = 3y$",
+                            "<strong>الخطوة 4 (2 درجتان):</strong> $\\frac{x + 2}{3} = y$",
+                            "<strong>الخطوة 5 (1 درجة):</strong> $f^{-1}(x) = \\frac{x + 2}{3}$"
+                        ]
+                    },
+
+                    // --- السؤال الثالث (19 درجة) ---
+                    {
+                        id: "3-1a",
+                        mainQuestion: "السؤال الثالث (19 درجة)",
+                        subLabel: "فقرة (1 - a) — 1.5 درجة",
+                        type: "essay",
+                        marks: 1.5,
+                        text: "<strong>1.</strong> إذا كانت الدالة $f(x) = \\sqrt{x} + 2$<br><strong>a) أكمل الجدول التالي:</strong>",
+                        tableHtml: `
+                            <table class="w-full max-w-sm mx-auto border-collapse border border-slate-400 text-center font-bold text-base" dir="ltr">
+                                <tr class="bg-amber-100 text-amber-950">
+                                    <th class="border border-slate-400 p-2">x</th>
+                                    <td class="border border-slate-400 p-2">0</td>
+                                    <td class="border border-slate-400 p-2">1</td>
+                                    <td class="border border-slate-400 p-2">4</td>
+                                </tr>
+                                <tr class="bg-white">
+                                    <th class="border border-slate-400 p-2">y</th>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                    <td class="border border-slate-400 p-2 text-slate-400">؟</td>
+                                </tr>
+                            </table>
+                        `,
+                        quickOptions: [
+                            { key: "a", text: "$y = 2 , 3 , 4$" },
+                            { key: "b", text: "$y = 0 , 1 , 2$" },
+                            { key: "c", text: "$y = 2 , 3 , 6$" },
+                            { key: "d", text: "$y = -2 , -1 , 0$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "عند $x = 0 \\implies y = \\sqrt{0} + 2 = 2$ (0.5 درجة)",
+                            "عند $x = 1 \\implies y = \\sqrt{1} + 2 = 3$ (0.5 درجة)",
+                            "عند $x = 4 \\implies y = \\sqrt{4} + 2 = 4$ (0.5 درجة)"
+                        ]
+                    },
+                    {
+                        id: "3-1b",
+                        mainQuestion: "السؤال الثالث (19 درجة)",
+                        subLabel: "فقرة (1 - b) — 2.5 درجة",
+                        type: "essay",
+                        marks: 2.5,
+                        text: "<strong>b)</strong> مثّل الدالة $f(x) = \\sqrt{x} + 2$ بيانياً مستعملاً القيم $(0,2), (1,3), (4,4)$.",
+                        diagram: SVG_ASSETS.emptyGrid2025,
+                        solutionDiagram: SVG_ASSETS.solvedGrid2025,
+                        quickOptions: [
+                            { key: "a", text: "نقطة البداية $(0,2)$ والمنحنى يتجه لليمين والأعلى ماراً بالنقاط $(1,3)$ و $(4,4)$" },
+                            { key: "b", text: "نقطة البداية $(2,0)$ والمنحنى يتجه لليمين" },
+                            { key: "c", text: "نقطة البداية $(0,-2)$ والمنحنى يتجه للأعلى" },
+                            { key: "d", text: "نقطة البداية $(0,2)$ والمنحنى يتجه للأسفل" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>النقاط (1.5 درجة):</strong> تمثيل النقاط $(0,2)$، $(1,3)$، $(4,4)$.",
+                            "<strong>التوصيل (1 درجة):</strong> توصيل النقاط بمنحنى أملس يبدأ من $(0,2)$."
+                        ]
+                    },
+                    {
+                        id: "3-1c",
+                        mainQuestion: "السؤال الثالث (19 درجة)",
+                        subLabel: "فقرة (1 - c) — 2 درجتان",
+                        type: "essay",
+                        marks: 2,
+                        text: "<strong>c)</strong> حدد كلاً من مجالها ومداها (للدالة $f(x) = \\sqrt{x} + 2$).",
+                        quickOptions: [
+                            { key: "a", text: "المجال: $\\{x \\mid x \\ge 0, x \\in \\mathbb{R}\\}$ ، المدى: $\\{y \\mid y \\ge 2, y \\in \\mathbb{R}\\}$" },
+                            { key: "b", text: "المجال: $\\{x \\mid x \\ge 2\\}$ ، المدى: $\\{y \\mid y \\ge 0\\}$" },
+                            { key: "c", text: "المجال: $\\mathbb{R}$ ، المدى: $\\{y \\mid y \\ge 2\\}$" },
+                            { key: "d", text: "المجال: $\\{x \\mid x > 0\\}$ ، المدى: $\\{y \\mid y > 2\\}$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>المجال (1 درجة):</strong> $\\{x \\mid x \\ge 0, x \\in \\mathbb{R}\\}$",
+                            "<strong>المدى (1 درجة):</strong> $\\{y \\mid y \\ge 2, y \\in \\mathbb{R}\\}$"
+                        ]
+                    },
+                    {
+                        id: "3-1d",
+                        mainQuestion: "السؤال الثالث (19 درجة)",
+                        subLabel: "فقرة (1 - d) — 3 درجات",
+                        type: "essay",
+                        marks: 3,
+                        text: "<strong>d)</strong> صف التحويلات الهندسية للدالة $f(x) = \\sqrt{x} + 2$، وأوجد نقطة التقاطع مع محور $y$:<br>• إزاحة إلى ............... بمقدار ...............<br>• نقطة التقاطع مع محور $y$: ...............",
+                        quickOptions: [
+                            { key: "a", text: "إزاحة إلى الأعلى بمقدار وحدتين ، ونقطة التقاطع مع محور $y$ هي $(0,2)$" },
+                            { key: "b", text: "إزاحة إلى الأسفل بمقدار وحدتين ، ونقطة التقاطع مع محور $y$ هي $(0,-2)$" },
+                            { key: "c", text: "إزاحة إلى اليمين بمقدار وحدتين ، ونقطة التقاطع مع محور $y$ هي $(2,0)$" },
+                            { key: "d", text: "إزاحة إلى اليسار بمقدار وحدتين ، ونقطة التقاطع مع محور $y$ هي $(0,2)$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>صف التحويلات الهندسية (2 درجتان):</strong> إزاحة إلى <strong>الأعلى</strong> بمقدار <strong>وحدتين</strong>.",
+                            "<strong>نقطة التقاطع مع محور $y$ (1 درجة):</strong> $(0, 2)$"
+                        ]
+                    },
+                    {
+                        id: "3-2",
+                        mainQuestion: "السؤال الثالث (19 درجة)",
+                        subLabel: "فقرة (2) — 10 درجات",
+                        type: "essay",
+                        marks: 10,
+                        text: "<strong>2.</strong> حل المعادلة $(4)^x = (64)^{x-2}$.",
+                        quickOptions: [
+                            { key: "a", text: "$x = 3$" },
+                            { key: "b", text: "$x = -3$" },
+                            { key: "c", text: "$x = 2$" },
+                            { key: "d", text: "$x = 6$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (2 درجتان):</strong> $((2)^2)^x = ((2)^6)^{x-2}$ (أو $4^x = (4^3)^{x-2}$)",
+                            "<strong>الخطوة 2 (2 درجتان):</strong> $2^{2x} = 2^{6x - 12}$",
+                            "<strong>الخطوة 3 (2 درجتان):</strong> الأساس متساوٍ $\\implies$ الأسس متساوية: $2x = 6x - 12$",
+                            "<strong>الخطوة 4 (2 درجتان):</strong> $12 = 6x - 2x \\implies 12 = 4x$",
+                            "<strong>الخطوة 5 (2 درجتان):</strong> $x = \\frac{12}{4} = 3$"
+                        ]
+                    },
+
+                    // --- السؤال الرابع (14 درجة) ---
+                    {
+                        id: "4-1",
+                        mainQuestion: "السؤال الرابع (14 درجة)",
+                        subLabel: "فقرة (1) — 4 درجات",
+                        type: "essay",
+                        marks: 4,
+                        text: "<strong>1.</strong> استعمل $\\log_{10} 5 \\approx 0.6990$ و $\\log_{10} 7 \\approx 0.8451$ ؛ لتقريب قيمة $\\log_{10} 35$.",
+                        quickOptions: [
+                            { key: "a", text: "$1.5441$" },
+                            { key: "b", text: "$0.1461$" },
+                            { key: "c", text: "$0.5907$" },
+                            { key: "d", text: "$1.8451$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $\\log_{10} 35 = \\log_{10}(5 \\times 7)$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $= \\log_{10} 5 + \\log_{10} 7$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $= 0.6990 + 0.8451$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> $\\approx 1.5441$"
+                        ]
+                    },
+                    {
+                        id: "4-2",
+                        mainQuestion: "السؤال الرابع (14 درجة)",
+                        subLabel: "فقرة (2) — 4 درجات",
+                        type: "essay",
+                        marks: 4,
+                        text: "<strong>2.</strong> أوجد مساحة سطح المربع في الشكل المجاور.",
+                        diagram: SVG_ASSETS.square2025,
+                        quickOptions: [
+                            { key: "a", text: "$(67 + 16\\sqrt{3})\\text{ ft}^2$" },
+                            { key: "b", text: "$(64 + 3)\\text{ ft}^2$" },
+                            { key: "c", text: "$(67 + 8\\sqrt{3})\\text{ ft}^2$" },
+                            { key: "d", text: "$(16 + 2\\sqrt{3})\\text{ ft}^2$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> مساحة سطح المربع = طول الضلع $\\times$ طول الضلع",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $= (8 + \\sqrt{3}) \\times (8 + \\sqrt{3})$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> $= (64 + 8\\sqrt{3} + 8\\sqrt{3} + 3)$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> $= (67 + 16\\sqrt{3})\\text{ ft}^2$"
+                        ]
+                    },
+                    {
+                        id: "4-3",
+                        mainQuestion: "السؤال الرابع (14 درجة)",
+                        subLabel: "فقرة (3) — 6 درجات",
+                        type: "essay",
+                        marks: 6,
+                        text: "<strong>3.</strong> حل المعادلة $\\sqrt{a - 2} - 1 = 5$.",
+                        quickOptions: [
+                            { key: "a", text: "$a = 38$" },
+                            { key: "b", text: "$a = 34$" },
+                            { key: "c", text: "$a = 27$" },
+                            { key: "d", text: "$a = 8$" }
+                        ],
+                        correctOption: "a",
+                        solutionSteps: [
+                            "<strong>الخطوة 1 (1 درجة):</strong> $\\sqrt{a - 2} = 5 + 1$",
+                            "<strong>الخطوة 2 (1 درجة):</strong> $\\sqrt{a - 2} = 6$",
+                            "<strong>الخطوة 3 (1 درجة):</strong> نربع الطرفين: $(\\sqrt{a - 2})^2 = (6)^2$",
+                            "<strong>الخطوة 4 (1 درجة):</strong> $a - 2 = 36$",
+                            "<strong>الخطوة 5 (1 درجة):</strong> $a = 36 + 2$",
+                            "<strong>الخطوة 6 (1 درجة):</strong> $a = 38$"
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // =====================================================================
+        // متغيرات حالة التطبيق (Application State)
+        // =====================================================================
+        let currentExam = null;
+        let activeQuestionsList = [];
+        let currentQuestionIndex = 0;
+        let userProgress = {};
+
+        // متغيرات سبورة الشخبطة
+        const canvas = document.getElementById('scratchpadCanvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+        let penColor = '#0f172a';
+        let penSize = 2;
+        let isEraser = false;
+        let undoStack = [];
+
+        // =====================================================================
+        // تصيير الصيغ الرياضية باستخدام KaTeX
+        // =====================================================================
+        function renderMathInElementSafe(element) {
+            if (typeof renderMathInElement === 'function' && element) {
+                try {
+                    renderMathInElement(element, {
+                        delimiters: [
+                            { left: "$$", right: "$$", display: true },
+                            { left: "$", right: "$", display: false }
+                        ],
+                        throwOnError: false
+                    });
+                } catch (e) {
+                    console.warn("KaTeX render warning:", e);
+                }
+            }
+        }
+
+        // =====================================================================
+        // تهيئة الصفحة وعرض بطاقات السنوات
+        // =====================================================================
+        window.addEventListener('DOMContentLoaded', () => {
+            renderHomeCards();
+            initCanvasEvents();
+            window.addEventListener('resize', resizeCanvasPreserveContent);
+        });
+
+        function renderHomeCards() {
+            const grid = document.getElementById('examCardsGrid');
+            grid.innerHTML = '';
+
+            const colorStyles = {
+                indigo: { badge: 'bg-indigo-100 text-indigo-800', border: 'hover:border-indigo-400', btn: 'bg-indigo-600 hover:bg-indigo-700', iconBg: 'bg-indigo-50 text-indigo-600' },
+                blue: { badge: 'bg-blue-100 text-blue-800', border: 'hover:border-blue-400', btn: 'bg-blue-600 hover:bg-blue-700', iconBg: 'bg-blue-50 text-blue-600' },
+                emerald: { badge: 'bg-emerald-100 text-emerald-800', border: 'hover:border-emerald-400', btn: 'bg-emerald-600 hover:bg-emerald-700', iconBg: 'bg-emerald-50 text-emerald-600' },
+                amber: { badge: 'bg-amber-100 text-amber-800', border: 'hover:border-amber-400', btn: 'bg-amber-600 hover:bg-amber-700', iconBg: 'bg-amber-50 text-amber-600' }
+            };
+
+            EXAMS_DATA.forEach((exam) => {
+                const style = colorStyles[exam.colorTheme] || colorStyles.indigo;
+                const totalMarks = exam.questions.reduce((sum, q) => sum + q.marks, 0);
+                
+                let solvedCount = 0;
+                exam.questions.forEach(q => {
+                    const state = userProgress[`${exam.id}_${q.id}`];
+                    if (state && (state.isChecked || state.selfStatus)) solvedCount++;
+                });
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-2xl shadow-sm border-2 border-slate-200 ${style.border} p-6 transition-all duration-200 flex flex-col justify-between hover:shadow-md`;
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-4">
+                            <span class="${style.badge} text-xs font-extrabold px-3 py-1 rounded-full">
+                                ${exam.courseCode}
+                            </span>
+                            <span class="text-xs font-bold text-slate-600 bg-slate-100 px-2.5 py-1 rounded-lg">
+                                ${exam.questions.length} فقرة • ${totalMarks} درجة
+                            </span>
+                        </div>
+                        <div class="flex items-start gap-3.5 mb-3">
+                            <div class="${style.iconBg} p-3 rounded-xl shrink-0">
+                                <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 class="text-lg sm:text-xl font-extrabold text-slate-800">${exam.yearTitle}</h4>
+                                <p class="text-xs font-bold text-slate-500 mt-1">${exam.track}</p>
+                            </div>
+                        </div>
+                        <p class="text-slate-600 text-sm leading-relaxed mb-5">
+                            ${exam.description}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-3">
+                        <div class="text-xs font-bold text-slate-500">
+                            الإنجاز: <span class="text-slate-800 font-extrabold">${solvedCount} / ${exam.questions.length}</span>
+                        </div>
+                        <button onclick="startExam('${exam.id}')" class="${style.btn} text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow-sm transition flex items-center gap-2">
+                            <span>ابدأ التدريب الآن</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        // =====================================================================
+        // التنقل بين الشاشات وبدء الاختبار
+        // =====================================================================
+        function goHome() {
+            saveCurrentCanvasToState();
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('summaryScreen').classList.add('hidden');
+            document.getElementById('homeScreen').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.add('hidden');
+            renderHomeCards();
+        }
+
+        function startExam(examId, customQuestions = null) {
+            currentExam = EXAMS_DATA.find(e => e.id === examId);
+            if (!currentExam) return;
+
+            activeQuestionsList = customQuestions || currentExam.questions;
+            currentQuestionIndex = 0;
+
+            document.getElementById('examBadge').textContent = currentExam.courseCode;
+            document.getElementById('examTitleDisplay').textContent = currentExam.yearTitle;
+
+            document.getElementById('homeScreen').classList.add('hidden');
+            document.getElementById('summaryScreen').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            document.getElementById('homeBtn').classList.remove('hidden');
+
+            setTimeout(() => {
+                setupCanvasDimensions();
+                renderCurrentQuestion();
+            }, 30);
+        }
+
+        function getQuestionState(q) {
+            const key = `${currentExam.id}_${q.id}`;
+            if (!userProgress[key]) {
+                userProgress[key] = {
+                    selectedOption: null,
+                    isChecked: false,
+                    solutionRevealed: false,
+                    selfStatus: null,
+                    canvasDataUrl: null
+                };
+            }
+            return userProgress[key];
+        }
+
+        // =====================================================================
+        // عرض السؤال الحالي
+        // =====================================================================
+        function renderCurrentQuestion() {
+            const q = activeQuestionsList[currentQuestionIndex];
+            const state = getQuestionState(q);
+
+            document.getElementById('currentQNum').textContent = currentQuestionIndex + 1;
+            document.getElementById('totalQNum').textContent = activeQuestionsList.length;
+            document.getElementById('questionMarks').textContent = q.marks === 1 ? '1 درجة' : (q.marks === 2 ? '2 درجتان' : `${q.marks} درجات`);
+            
+            const progressPercent = ((currentQuestionIndex + 1) / activeQuestionsList.length) * 100;
+            document.getElementById('progressBar').style.width = `${progressPercent}%`;
+
+            renderQuestionNavigator();
+
+            document.getElementById('mainQuestionHeader').textContent = q.mainQuestion;
+            document.getElementById('subQuestionLabel').textContent = q.subLabel;
+
+            const typeBadge = document.getElementById('questionTypeBadge');
+            if (q.type === 'mcq') {
+                typeBadge.textContent = 'اختيار من متعدد';
+                typeBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-blue-100 text-blue-800';
+            } else {
+                typeBadge.textContent = 'مقالي / أكمل / رسم';
+                typeBadge.className = 'text-xs font-extrabold px-3 py-1 rounded-full bg-purple-100 text-purple-800';
+            }
+
+            // نص السؤال
+            const qTextEl = document.getElementById('questionText');
+            qTextEl.innerHTML = q.text;
+
+            // جدول إن وجد
+            const tableContainer = document.getElementById('questionTableContainer');
+            if (q.tableHtml) {
+                tableContainer.innerHTML = q.tableHtml;
+                tableContainer.classList.remove('hidden');
+            } else {
+                tableContainer.innerHTML = '';
+                tableContainer.classList.add('hidden');
+            }
+
+            // رسم توضيحي إن وجد
+            const diagramContainer = document.getElementById('questionDiagramContainer');
+            if (q.diagram) {
+                diagramContainer.innerHTML = q.diagram;
+                diagramContainer.classList.remove('hidden');
+            } else {
+                diagramContainer.innerHTML = '';
+                diagramContainer.classList.add('hidden');
+            }
+
+            // إخفاء صندوق الحل مبدئياً
+            document.getElementById('modelSolutionBox').classList.add('hidden');
+            document.getElementById('selfAssessmentBar').classList.add('hidden');
+
+            if (q.type === 'mcq') {
+                document.getElementById('mcqSection').classList.remove('hidden');
+                document.getElementById('essaySection').classList.add('hidden');
+                renderMcqOptions(q, state);
+            } else {
+                document.getElementById('mcqSection').classList.add('hidden');
+                document.getElementById('essaySection').classList.remove('hidden');
+                renderEssaySection(q, state);
+            }
+
+            // تصيير KaTeX لجميع النصوص الرياضية في بطاقة السؤال
+            renderMathInElementSafe(document.getElementById('examScreen'));
+
+            document.getElementById('prevQuestionBtn').disabled = (currentQuestionIndex === 0);
+            document.getElementById('nextBtnLabel').textContent = 
+                (currentQuestionIndex === activeQuestionsList.length - 1) ? 'إنهاء وعرض النتيجة' : 'السؤال التالي';
+
+            restoreCanvasFromState(state);
+        }
+
+        function renderQuestionNavigator() {
+            const nav = document.getElementById('questionNavigator');
+            nav.innerHTML = '';
+
+            activeQuestionsList.forEach((q, idx) => {
+                const state = getQuestionState(q);
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+                btn.title = `${q.mainQuestion} - ${q.subLabel}`;
+                
+                let baseClass = 'w-8 h-8 rounded-lg text-xs font-extrabold shrink-0 transition border ';
+                if (idx === currentQuestionIndex) {
+                    baseClass += 'ring-2 ring-indigo-500 ring-offset-1 ';
+                }
+
+                if (state.selfStatus === 'correct' || (q.type === 'mcq' && state.isChecked && state.selectedOption === q.correctOption)) {
+                    baseClass += 'bg-emerald-500 text-white border-emerald-600';
+                } else if (state.selfStatus === 'partial') {
+                    baseClass += 'bg-amber-400 text-slate-900 border-amber-500';
+                } else if (state.selfStatus === 'wrong' || (q.type === 'mcq' && state.isChecked && state.selectedOption !== q.correctOption)) {
+                    baseClass += 'bg-rose-500 text-white border-rose-600';
+                } else {
+                    baseClass += (idx === currentQuestionIndex)
+                        ? 'bg-indigo-600 text-white border-indigo-700'
+                        : 'bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200';
+                }
+
+                btn.className = baseClass;
+                btn.onclick = () => {
+                    saveCurrentCanvasToState();
+                    currentQuestionIndex = idx;
+                    renderCurrentQuestion();
+                };
+                nav.appendChild(btn);
+            });
+        }
+
+        // =====================================================================
+        // منطق الاختيار من متعدد (MCQ)
+        // =====================================================================
+        function renderMcqOptions(q, state) {
+            const list = document.getElementById('mcqOptionsList');
+            const feedback = document.getElementById('mcqFeedbackText');
+            list.innerHTML = '';
+            feedback.textContent = '';
+
+            q.options.forEach(opt => {
+                const isSelected = (state.selectedOption === opt.key);
+                const isCorrect = (opt.key === q.correctOption);
+
+                let cardStyle = 'border-slate-200 bg-slate-50 hover:bg-indigo-50/70 hover:border-indigo-300';
+                let badgeStyle = 'bg-white text-slate-700 border-slate-300';
+
+                if (state.isChecked) {
+                    if (isCorrect) {
+                        cardStyle = 'border-emerald-500 bg-emerald-50 ring-1 ring-emerald-500';
+                        badgeStyle = 'bg-emerald-600 text-white border-emerald-600';
+                    } else if (isSelected && !isCorrect) {
+                        cardStyle = 'border-rose-500 bg-rose-50 ring-1 ring-rose-500';
+                        badgeStyle = 'bg-rose-600 text-white border-rose-600';
+                    } else {
+                        cardStyle = 'border-slate-200 bg-slate-50 opacity-70';
+                    }
+                } else if (isSelected) {
+                    cardStyle = 'border-indigo-600 bg-indigo-50 ring-1 ring-indigo-600';
+                    badgeStyle = 'bg-indigo-600 text-white border-indigo-600';
+                }
+
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.disabled = state.isChecked;
+                btn.className = `w-full text-right p-3.5 rounded-xl border-2 transition flex items-center justify-between gap-3 ${cardStyle}`;
+                btn.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg border font-extrabold text-sm flex items-center justify-center shrink-0 uppercase ${badgeStyle}">
+                            ${opt.key}
+                        </span>
+                        <span class="text-base font-bold text-slate-800">${opt.text}</span>
+                    </div>
+                    ${state.isChecked && isCorrect ? '<span class="text-emerald-700 font-extrabold text-xs shrink-0">✓ صحيح</span>' : ''}
+                    ${state.isChecked && isSelected && !isCorrect ? '<span class="text-rose-700 font-extrabold text-xs shrink-0">✗ خطأ</span>' : ''}
+                `;
+                btn.onclick = () => {
+                    state.selectedOption = opt.key;
+                    renderMcqOptions(q, state);
+                    renderMathInElementSafe(list);
+                };
+                list.appendChild(btn);
+            });
+
+            if (state.isChecked) {
+                if (state.selectedOption === q.correctOption) {
+                    feedback.className = 'text-sm font-extrabold text-emerald-700';
+                    feedback.textContent = 'أحسنت! إجابتك صحيحة.';
+                } else {
+                    feedback.className = 'text-sm font-extrabold text-rose-700';
+                    feedback.textContent = `إجابة خاطئة. الإجابة الصحيحة هي (${q.correctOption}).`;
+                }
+                showSolutionSteps(q, false);
+            }
+        }
+
+        function checkMcqAnswer() {
+            const q = activeQuestionsList[currentQuestionIndex];
+            const state = getQuestionState(q);
+            const feedback = document.getElementById('mcqFeedbackText');
+
+            if (!state.selectedOption) {
+                feedback.className = 'text-sm font-bold text-amber-600';
+                feedback.textContent = 'يرجى اختيار رمز الإجابة أولاً!';
+                return;
+            }
+
+            state.isChecked = true;
+            state.selfStatus = (state.selectedOption === q.correctOption) ? 'correct' : 'wrong';
+            renderMcqOptions(q, state);
+            renderQuestionNavigator();
+            renderMathInElementSafe(document.getElementById('examScreen'));
+        }
+
+        // =====================================================================
+        // منطق الأسئلة المقالية / أكمل / الرسم
+        // =====================================================================
+        function renderEssaySection(q, state) {
+            const list = document.getElementById('essayOptionsList');
+            const feedback = document.getElementById('essayQuickFeedback');
+            list.innerHTML = '';
+            feedback.textContent = '';
+
+            if (q.quickOptions && q.quickOptions.length > 0) {
+                document.getElementById('essaySelfCheckOptionsWrapper').classList.remove('hidden');
+                q.quickOptions.forEach(opt => {
+                    const isSelected = (state.selectedOption === opt.key);
+                    const isCorrect = (opt.key === q.correctOption);
+
+                    let style = 'border-slate-200 bg-slate-50 hover:border-blue-400';
+                    if (state.isChecked) {
+                        if (isCorrect) style = 'border-emerald-500 bg-emerald-50 font-extrabold';
+                        else if (isSelected) style = 'border-rose-500 bg-rose-50';
+                    } else if (isSelected) {
+                        style = 'border-blue-600 bg-blue-50 ring-1 ring-blue-600';
+                    }
+
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = `p-3 rounded-xl border-2 text-right transition flex items-center gap-3 ${style}`;
+                    btn.innerHTML = `
+                        <span class="w-7 h-7 rounded-lg bg-white border border-slate-300 text-xs font-extrabold flex items-center justify-center shrink-0 uppercase">${opt.key}</span>
+                        <span class="text-sm sm:text-base font-bold text-slate-800">${opt.text}</span>
+                    `;
+                    btn.onclick = () => {
+                        if (!state.isChecked) {
+                            state.selectedOption = opt.key;
+                            renderEssaySection(q, state);
+                            renderMathInElementSafe(list);
+                        }
+                    };
+                    list.appendChild(btn);
+                });
+            }
+
+            if (state.isChecked) {
+                if (state.selectedOption === q.correctOption) {
+                    feedback.className = 'text-sm font-extrabold text-emerald-700';
+                    feedback.textContent = 'ممتاز! الناتج النهائي صحيح. اضغط على «أظهر الحل النموذجي وتوزيع الدرجات» لمراجعة خطواتك.';
+                } else {
+                    feedback.className = 'text-sm font-extrabold text-rose-700';
+                    feedback.textContent = `الناتج المختار غير صحيح (الصحيح هو ${q.correctOption}). راجع نموذج الإجابة بالأسفل.`;
+                }
+            }
+
+            if (state.solutionRevealed) {
+                showSolutionSteps(q, true);
+                updateSelfAssessmentButtons(state.selfStatus);
+            }
+        }
+
+        function checkEssayQuickOption() {
+            const q = activeQuestionsList[currentQuestionIndex];
+            const state = getQuestionState(q);
+            const feedback = document.getElementById('essayQuickFeedback');
+
+            if (!state.selectedOption) {
+                feedback.className = 'text-sm font-bold text-amber-600';
+                feedback.textContent = 'اختر الناتج الذي توصلت إليه أولاً للتحقق منه!';
+                return;
+            }
+
+            state.isChecked = true;
+            renderEssaySection(q, state);
+            renderMathInElementSafe(document.getElementById('examScreen'));
+        }
+
+        function revealModelSolution() {
+            const q = activeQuestionsList[currentQuestionIndex];
+            const state = getQuestionState(q);
+            state.solutionRevealed = true;
+            showSolutionSteps(q, true);
+            updateSelfAssessmentButtons(state.selfStatus);
+            renderMathInElementSafe(document.getElementById('modelSolutionBox'));
+        }
+
+        function showSolutionSteps(q, showSelfAssessment) {
+            const box = document.getElementById('modelSolutionBox');
+            const stepsContainer = document.getElementById('modelSolutionSteps');
+            const solDiagram = document.getElementById('solutionDiagramContainer');
+            const selfBar = document.getElementById('selfAssessmentBar');
+
+            stepsContainer.innerHTML = q.solutionSteps.map(step => `
+                <div class="bg-white p-3.5 rounded-xl border border-emerald-200 shadow-2xs leading-relaxed">
+                    ${step}
+                </div>
+            `).join('');
+
+            if (q.solutionDiagram) {
+                solDiagram.innerHTML = q.solutionDiagram;
+                solDiagram.classList.remove('hidden');
+            } else {
+                solDiagram.innerHTML = '';
+                solDiagram.classList.add('hidden');
+            }
+
+            box.classList.remove('hidden');
+            if (showSelfAssessment) {
+                selfBar.classList.remove('hidden');
+            } else {
+                selfBar.classList.add('hidden');
+            }
+        }
+
+        function setSelfAssessment(status) {
+            const q = activeQuestionsList[currentQuestionIndex];
+            const state = getQuestionState(q);
+            state.selfStatus = status;
+            updateSelfAssessmentButtons(status);
+            renderQuestionNavigator();
+        }
+
+        function updateSelfAssessmentButtons(status) {
+            const btnC = document.getElementById('selfBtnCorrect');
+            const btnP = document.getElementById('selfBtnPartial');
+            const btnW = document.getElementById('selfBtnWrong');
+
+            btnC.className = 'px-4 py-2 rounded-xl text-sm font-bold border-2 border-emerald-600 transition ' +
+                (status === 'correct' ? 'bg-emerald-600 text-white' : 'bg-white text-emerald-700 hover:bg-emerald-50');
+            
+            btnP.className = 'px-4 py-2 rounded-xl text-sm font-bold border-2 border-amber-500 transition ' +
+                (status === 'partial' ? 'bg-amber-500 text-white' : 'bg-white text-amber-700 hover:bg-amber-50');
+            
+            btnW.className = 'px-4 py-2 rounded-xl text-sm font-bold border-2 border-rose-500 transition ' +
+                (status === 'wrong' ? 'bg-rose-500 text-white' : 'bg-white text-rose-700 hover:bg-rose-50');
+        }
+
+        function navigateQuestion(step) {
+            saveCurrentCanvasToState();
+            const nextIndex = currentQuestionIndex + step;
+            if (nextIndex >= 0 && nextIndex < activeQuestionsList.length) {
+                currentQuestionIndex = nextIndex;
+                renderCurrentQuestion();
+            } else if (nextIndex >= activeQuestionsList.length) {
+                showSummaryScreen();
+            }
+        }
+
+        // =====================================================================
+        // سبورة الشخبطة والمسودة (Canvas)
+        // =====================================================================
+        function setupCanvasDimensions() {
+            const wrapper = document.getElementById('canvasWrapper');
+            if (!wrapper) return;
+            const rect = wrapper.getBoundingClientRect();
+            if (rect.width > 0 && rect.height > 0) {
+                canvas.width = rect.width;
+                canvas.height = rect.height;
+            }
+        }
+
+        function resizeCanvasPreserveContent() {
+            if (document.getElementById('examScreen').classList.contains('hidden')) return;
+            const tempUrl = canvas.toDataURL();
+            setupCanvasDimensions();
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            img.src = tempUrl;
+        }
+
+        function initCanvasEvents() {
+            canvas.addEventListener('mousedown', startDraw);
+            canvas.addEventListener('mousemove', draw);
+            window.addEventListener('mouseup', stopDraw);
+
+            canvas.addEventListener('touchstart', (e) => {
+                e.preventDefault();
+                startDraw(e.touches[0]);
+            }, { passive: false });
+
+            canvas.addEventListener('touchmove', (e) => {
+                e.preventDefault();
+                draw(e.touches[0]);
+            }, { passive: false });
+
+            canvas.addEventListener('touchend', stopDraw);
+        }
+
+        function getCanvasCoords(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: (e.clientX - rect.left) * (canvas.width / rect.width),
+                y: (e.clientY - rect.top) * (canvas.height / rect.height)
+            };
+        }
+
+        function startDraw(e) {
+            isDrawing = true;
+            document.getElementById('canvasPlaceholder').classList.add('hidden');
+            if (undoStack.length > 15) undoStack.shift();
+            undoStack.push(canvas.toDataURL());
+
+            const pos = getCanvasCoords(e);
+            ctx.beginPath();
+            ctx.moveTo(pos.x, pos.y);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            const pos = getCanvasCoords(e);
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            if (isEraser) {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.lineWidth = 22;
+            } else {
+                ctx.globalCompositeOperation = 'source-over';
+                ctx.strokeStyle = penColor;
+                ctx.lineWidth = penSize;
+            }
+
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+        }
+
+        function stopDraw() {
+            if (!isDrawing) return;
+            isDrawing = false;
+            ctx.closePath();
+            ctx.globalCompositeOperation = 'source-over';
+            saveCurrentCanvasToState();
+        }
+
+        function setPenColor(color, btn) {
+            isEraser = false;
+            penColor = color;
+            document.getElementById('eraserBtn').classList.remove('bg-amber-500', 'text-slate-900');
+            document.getElementById('eraserBtn').classList.add('bg-slate-700', 'text-slate-200');
+
+            document.querySelectorAll('.pen-color-btn').forEach(b => {
+                b.classList.remove('border-amber-400', 'ring-2', 'ring-white/40');
+                b.classList.add('border-white/60');
+            });
+            btn.classList.remove('border-white/60');
+            btn.classList.add('border-amber-400', 'ring-2', 'ring-white/40');
+        }
+
+        function setPenSize(size, btn) {
+            penSize = size;
+            isEraser = false;
+            document.querySelectorAll('.size-btn').forEach(b => {
+                b.className = 'size-btn px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-300 font-bold';
+            });
+            btn.className = 'size-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-bold';
+        }
+
+        function toggleEraser() {
+            isEraser = !isEraser;
+            const btn = document.getElementById('eraserBtn');
+            if (isEraser) {
+                btn.classList.remove('bg-slate-700', 'text-slate-200');
+                btn.classList.add('bg-amber-500', 'text-slate-900');
+            } else {
+                btn.classList.remove('bg-amber-500', 'text-slate-900');
+                btn.classList.add('bg-slate-700', 'text-slate-200');
+            }
+        }
+
+        function setPaperType(type, btn) {
+            const wrapper = document.getElementById('canvasWrapper');
+            wrapper.classList.remove('bg-grid-paper', 'bg-lined-paper', 'bg-plain-paper');
+            if (type === 'grid') wrapper.classList.add('bg-grid-paper');
+            else if (type === 'lined') wrapper.classList.add('bg-lined-paper');
+            else wrapper.classList.add('bg-plain-paper');
+
+            document.querySelectorAll('.paper-btn').forEach(b => {
+                b.className = 'paper-btn px-2 py-0.5 rounded bg-white text-slate-700 border border-slate-300 font-bold';
+            });
+            btn.className = 'paper-btn px-2 py-0.5 rounded bg-indigo-600 text-white font-bold';
+        }
+
+        function undoCanvas() {
+            if (undoStack.length === 0) return;
+            const lastState = undoStack.pop();
+            const img = new Image();
+            img.onload = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                ctx.drawImage(img, 0, 0);
+                saveCurrentCanvasToState();
+            };
+            img.src = lastState;
+        }
+
+        function clearCanvas() {
+            undoStack.push(canvas.toDataURL());
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            document.getElementById('canvasPlaceholder').classList.remove('hidden');
+            saveCurrentCanvasToState();
+        }
+
+        function saveCurrentCanvasToState() {
+            if (!currentExam || !activeQuestionsList[currentQuestionIndex]) return;
+            const q = activeQuestionsList[currentQuestionIndex];
+            const state = getQuestionState(q);
+            state.canvasDataUrl = canvas.toDataURL();
+        }
+
+        function restoreCanvasFromState(state) {
+            undoStack = [];
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            if (state.canvasDataUrl) {
+                const img = new Image();
+                img.onload = () => {
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                };
+                img.src = state.canvasDataUrl;
+                document.getElementById('canvasPlaceholder').classList.add('hidden');
+            } else {
+                document.getElementById('canvasPlaceholder').classList.remove('hidden');
+            }
+        }
+
+        // =====================================================================
+        // شاشة تقرير النتيجة النهائية (Summary Screen)
+        // =====================================================================
+        function showSummaryScreen() {
+            saveCurrentCanvasToState();
+            document.getElementById('examScreen').classList.add('hidden');
+            document.getElementById('summaryScreen').classList.remove('hidden');
+            document.getElementById('summaryExamTitle').textContent = `${currentExam.yearTitle} (${currentExam.courseCode})`;
+
+            let earnedMarks = 0;
+            let totalMarks = 0;
+            let correctCount = 0;
+            let reviewCount = 0;
+
+            const listContainer = document.getElementById('summaryQuestionsList');
+            listContainer.innerHTML = '';
+
+            currentExam.questions.forEach((q, idx) => {
+                totalMarks += q.marks;
+                const state = getQuestionState(q);
+                let statusText = 'لم يُجب عنه بعد';
+                let statusBadge = 'bg-slate-200 text-slate-700';
+
+                if (state.selfStatus === 'correct') {
+                    earnedMarks += q.marks;
+                    correctCount++;
+                    statusText = `صحيح (+${q.marks})`;
+                    statusBadge = 'bg-emerald-100 text-emerald-800';
+                } else if (state.selfStatus === 'partial') {
+                    earnedMarks += (q.marks / 2);
+                    reviewCount++;
+                    statusText = `جزئي (+${q.marks / 2})`;
+                    statusBadge = 'bg-amber-100 text-amber-800';
+                } else if (state.selfStatus === 'wrong') {
+                    reviewCount++;
+                    statusText = 'خاطئة (0)';
+                    statusBadge = 'bg-rose-100 text-rose-800';
+                } else {
+                    reviewCount++;
+                }
+
+                const row = document.createElement('div');
+                row.className = 'flex items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 border border-slate-200';
+                row.innerHTML = `
+                    <div class="flex items-center gap-3">
+                        <span class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-800 font-extrabold text-sm flex items-center justify-center shrink-0">
+                            ${idx + 1}
+                        </span>
+                        <div>
+                            <div class="text-sm font-extrabold text-slate-800">${q.mainQuestion.split('(')[0].trim()} — ${q.subLabel}</div>
+                            <div class="text-xs text-slate-500">${q.type === 'mcq' ? 'اختيار من متعدد' : 'سؤال مقالي / أكمل'} • الدرجة: ${q.marks}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-extrabold px-3 py-1 rounded-full ${statusBadge}">
+                            ${statusText}
+                        </span>
+                        <button onclick="jumpToQuestionFromSummary(${idx})" class="text-xs font-bold text-indigo-600 hover:underline px-2 py-1">
+                            مراجعة
+                        </button>
+                    </div>
+                `;
+                listContainer.appendChild(row);
+            });
+
+            const percentage = totalMarks > 0 ? Math.round((earnedMarks / totalMarks) * 100) : 0;
+            document.getElementById('summaryScore').textContent = `${earnedMarks} / ${totalMarks}`;
+            document.getElementById('summaryCorrectCount').textContent = correctCount;
+            document.getElementById('summaryReviewCount').textContent = reviewCount;
+            document.getElementById('summaryPercentage').textContent = `${percentage}%`;
+
+            const retryWrongBtn = document.getElementById('retryWrongBtn');
+            retryWrongBtn.style.display = (reviewCount > 0) ? 'inline-block' : 'none';
+        }
+
+        function jumpToQuestionFromSummary(idx) {
+            activeQuestionsList = currentExam.questions;
+            currentQuestionIndex = idx;
+            document.getElementById('summaryScreen').classList.add('hidden');
+            document.getElementById('examScreen').classList.remove('hidden');
+            setTimeout(() => {
+                setupCanvasDimensions();
+                renderCurrentQuestion();
+            }, 20);
+        }
+
+        function retryWrongQuestions() {
+            const wrongQuestions = currentExam.questions.filter(q => {
+                const state = getQuestionState(q);
+                return state.selfStatus !== 'correct';
+            });
+            if (wrongQuestions.length > 0) {
+                wrongQuestions.forEach(q => {
+                    delete userProgress[`${currentExam.id}_${q.id}`];
+                });
+                startExam(currentExam.id, wrongQuestions);
+            }
+        }
+
+        function resetCurrentExam() {
+            currentExam.questions.forEach(q => {
+                delete userProgress[`${currentExam.id}_${q.id}`];
+            });
+            startExam(currentExam.id);
+        }
+    </script>
+</body>
+</html>
